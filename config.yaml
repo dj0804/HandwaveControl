@@ -1,0 +1,47 @@
+calibration:
+  duration: 15
+  samples_needed: 100
+calibration_results:
+  sample_counts:
+    finger_distance_samples: 0
+    palm_size_samples: 0
+    velocity_samples: 0
+camera:
+  device_id: 0
+  fps: 30
+  height: 480
+  width: 640
+cooldowns:
+  fist: 1.0
+  swipe: 0.8
+  wave: 1.5
+gestures:
+  buffer_size: 8
+  finger_extension_threshold: 0.8
+  fist_hold_duration: 0.6
+  fist_threshold: 0.12521036730896593
+  horizontal_dominance_ratio: 1.4
+  horizontal_velocity_threshold: 0.2252302232221795
+  two_finger_threshold: 0.7
+  vertical_velocity_threshold: 0.1876918526851496
+  wave_duration: 0.6
+  wave_sign_changes: 3
+  wave_velocity_threshold: 50
+logging:
+  backup_count: 3
+  file: logs/handwave.log
+  level: INFO
+  max_size_mb: 10
+mediapipe:
+  max_num_hands: 1
+  min_detection_confidence: 0.6
+  min_tracking_confidence: 0.6
+ml:
+  confidence_threshold: 0.7
+  model_path: models/gesture_model.joblib
+  use_ml: true
+ui:
+  auto_confirm: false
+  confirmation_timeout: 1.2
+  overlay_height: 240
+  overlay_width: 320

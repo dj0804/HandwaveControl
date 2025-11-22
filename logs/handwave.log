@@ -1,0 +1,63 @@
+2025-10-02 03:26:16,951 - handwave_control - INFO - HandWave Control initialized
+2025-10-02 03:26:16,951 - handwave_control - INFO - Starting HandWave Control...
+2025-10-02 03:26:17,977 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-10-02 03:26:18,204 - handwave_control - INFO - Starting main loop...
+2025-10-02 03:31:47,077 - handwave_control - INFO - HandWave Control initialized
+2025-10-02 03:31:47,077 - handwave_control - INFO - Starting HandWave Control...
+2025-10-02 03:31:47,398 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-10-02 03:31:47,460 - handwave_control - INFO - Starting main loop...
+2025-10-02 03:40:04,422 - handwave_control - INFO - HandWave Control initialized
+2025-10-02 03:40:04,422 - handwave_control - INFO - Starting HandWave Control...
+2025-10-02 03:40:04,474 - handwave_control - INFO - Starting system tray (main thread). Use tray menu to control detection.
+2025-10-02 03:40:06,387 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-10-02 03:40:06,528 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-10-02 04:39:07,412 - handwave_control - INFO - HandWave Control initialized
+2025-10-02 04:39:07,412 - handwave_control - INFO - Starting main loop...
+2025-10-02 05:06:23,293 - handwave_control - INFO - HandWave Control initialized
+2025-10-02 05:06:23,300 - handwave_control - INFO - Starting HandWave Control...
+2025-10-02 05:06:23,405 - handwave_control - INFO - Starting system tray (main thread). Use tray menu to control detection.
+2025-10-02 05:06:25,557 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-10-02 05:06:25,709 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-10-02 05:14:36,009 - handwave_control - INFO - HandWave Control initialized
+2025-10-02 05:14:36,010 - handwave_control - INFO - Starting HandWave Control...
+2025-10-02 05:14:36,011 - handwave_control - INFO - Starting system tray (main thread). Use tray menu to control detection.
+2025-10-02 05:14:37,577 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-10-02 05:14:37,645 - handwave_control - INFO - Overlay window started
+2025-10-02 05:14:37,645 - handwave_control - INFO - Detection worker started
+2025-10-02 05:14:37,645 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-10-02 05:14:38,648 - handwave_control - INFO - INFERENCE time: 0.000s (thread=9156)
+2025-10-02 05:16:38,751 - handwave_control - INFO - HandWave Control initialized
+2025-10-02 05:16:38,751 - handwave_control - INFO - Starting HandWave Control...
+2025-10-02 05:16:38,757 - handwave_control - INFO - Starting system tray (main thread). Use tray menu to control detection.
+2025-10-02 05:16:40,348 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-10-02 05:16:40,413 - handwave_control - INFO - Overlay window started
+2025-10-02 05:16:40,414 - handwave_control - INFO - Detection worker started
+2025-10-02 05:16:40,414 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-10-02 05:16:41,415 - handwave_control - INFO - INFERENCE time: 0.000s (thread=2704)
+2025-10-02 05:26:47,437 - handwave_control - INFO - HandWave Control initialized
+2025-10-02 05:26:47,437 - handwave_control - INFO - Starting HandWave Control...
+2025-10-02 05:26:48,351 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-10-02 05:26:48,576 - handwave_control - INFO - Starting main loop...
+2025-10-02 05:28:17,517 - handwave_control - INFO - HandWave Control initialized
+2025-10-02 05:28:17,518 - handwave_control - INFO - Starting HandWave Control...
+2025-10-02 05:28:17,900 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-10-02 05:28:17,958 - handwave_control - INFO - Starting main loop...
+2025-10-02 05:29:40,478 - handwave_control - INFO - HandWave Control initialized
+2025-10-02 05:29:40,479 - handwave_control - INFO - Starting HandWave Control...
+2025-10-02 05:29:40,480 - handwave_control - INFO - Starting system tray (main thread). Use tray menu to control detection.
+2025-10-02 05:29:42,103 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-10-02 05:29:42,162 - handwave_control - INFO - Overlay started
+2025-10-02 05:29:42,162 - handwave_control - INFO - Detection worker started
+2025-10-02 05:29:42,163 - handwave_control - INFO - Detection worker thread started
+2025-10-02 05:29:42,163 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-10-02 05:29:43,164 - handwave_control - INFO - INFERENCE time: 0.000s (thread=21592) gesture=None queue=0
+2025-10-02 05:30:42,678 - handwave_control - WARNING - ML model not found, falling back to rule-based detection
+2025-10-02 05:30:42,752 - handwave_control - INFO - HandWave Control initialized
+2025-10-02 05:30:42,752 - handwave_control - INFO - Starting HandWave Control...
+2025-10-02 05:30:42,753 - handwave_control - INFO - Starting system tray (main thread). Use tray menu to control detection.
+2025-10-02 05:30:44,195 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-10-02 05:30:44,242 - handwave_control - INFO - Overlay started
+2025-10-02 05:30:44,242 - handwave_control - INFO - Detection worker started
+2025-10-02 05:30:44,242 - handwave_control - INFO - Detection worker thread started
+2025-10-02 05:30:44,243 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-10-02 05:30:45,243 - handwave_control - INFO - INFERENCE time: 0.000s (thread=22276) gesture=None queue=0
