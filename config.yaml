@@ -2,10 +2,43 @@ calibration:
   duration: 15
   samples_needed: 100
 calibration_results:
+  finger_distance_stats:
+    mean:
+    - 0.17873260356866055
+    - 0.26801898470300467
+    - 0.26087807019151527
+    - 0.20032348615340775
+    - 0.152764440882267
+    std:
+    - 0.04919198165620406
+    - 0.07431856867407186
+    - 0.11498220512744732
+    - 0.13367621777240205
+    - 0.10180907278076341
+  palm_size_stats:
+    mean: 0.1541997743137054
+    std: 0.012692340411460099
+  recommended_thresholds:
+    fist_threshold: 0.12221155270581362
+    horizontal_velocity_threshold: 0.1504935220307417
+    vertical_velocity_threshold: 0.12541126835895142
   sample_counts:
-    finger_distance_samples: 0
-    palm_size_samples: 0
-    velocity_samples: 0
+    finger_distance_samples: 398
+    palm_size_samples: 398
+    velocity_samples: 397
+  velocity_stats:
+    max:
+    - 0.3537402042949763
+    - 0.3554600644291542
+    mean:
+    - -0.002082198627936446
+    - -0.00902786819627464
+    min:
+    - -0.38616250850182404
+    - -0.48969162087771956
+    std:
+    - 0.07465934043093307
+    - 0.10422319692567837
 camera:
   device_id: 0
   fps: 30
@@ -19,11 +52,11 @@ gestures:
   buffer_size: 8
   finger_extension_threshold: 0.8
   fist_hold_duration: 0.6
-  fist_threshold: 0.12521036730896593
+  fist_threshold: 0.12221155270581362
   horizontal_dominance_ratio: 1.4
-  horizontal_velocity_threshold: 0.2252302232221795
+  horizontal_velocity_threshold: 0.1504935220307417
   two_finger_threshold: 0.7
-  vertical_velocity_threshold: 0.1876918526851496
+  vertical_velocity_threshold: 0.12541126835895142
   wave_duration: 0.6
   wave_sign_changes: 3
   wave_velocity_threshold: 50

@@ -50,6 +50,79 @@ class GestureTrainer:
         
         return logger
     
+    def _auto_detect_columns(self, df: pd.DataFrame) -> tuple:
+        """CURSOR-PATCH: Auto-detect landmark and label columns."""
+        # Find label column (gesture_label, label, class, etc.)
+        label_col = None
+        for col in ['gesture_label', 'label', 'class', 'gesture']:
+            if col in df.columns:
+                label_col = col
+                break
+        
+        if label_col is None:
+            # Try to find any non-numeric column that might be labels
+            for col in df.columns:
+                if df[col].dtype == 'object' and col not in ['timestamp', 'time']:
+                    label_col = col
+                    self.logger.warning(f"Auto-detected label column: {col}")
+                    break
+        
+        # Find landmark columns (landmark_0 to landmark_62, or 63 numeric columns)
+        landmark_cols = [f'landmark_{i}' for i in range(63)]
+        if all(col in df.columns for col in landmark_cols):
+            # Standard format
+            pass
+        else:
+            # Try to find 63 numeric columns (excluding label and timestamp)
+            numeric_cols = df.select_dtypes(include=[np.number]).columns.tolist()
+            if label_col and label_col in numeric_cols:
+                numeric_cols.remove(label_col)
+            # Remove timestamp-like columns
+            numeric_cols = [c for c in numeric_cols if 'timestamp' not in c.lower() and 'time' not in c.lower()]
+            
+            if len(numeric_cols) >= 63:
+                # Take first 63 numeric columns
+                landmark_cols = numeric_cols[:63]
+                self.logger.info(f"Auto-detected {len(landmark_cols)} landmark columns")
+            else:
+                self.logger.error(f"Expected 63 landmark columns, found {len(numeric_cols)}")
+                return None, None
+        
+        return landmark_cols, label_col
+    
+    def _preprocess_csv(self, df: pd.DataFrame, landmark_cols: list, label_col: str) -> pd.DataFrame:
+        """CURSOR-PATCH: Preprocess CSV to standard format if needed."""
+        # Check if preprocessing needed
+        standard_landmark_cols = [f'landmark_{i}' for i in range(63)]
+        needs_preprocessing = (landmark_cols != standard_landmark_cols) or (label_col != 'gesture_label')
+        
+        if needs_preprocessing:
+            self.logger.info("Preprocessing CSV to standard format...")
+            # Create mapping
+            mapping = {}
+            for i, col in enumerate(landmark_cols):
+                mapping[col] = f'landmark_{i}'
+            if label_col != 'gesture_label':
+                mapping[label_col] = 'gesture_label'
+            
+            self.logger.info(f"Column mapping: {mapping}")
+            
+            # Create preprocessed dataframe
+            df_processed = df.copy()
+            df_processed = df_processed.rename(columns=mapping)
+            
+            # Save temporary file
+            temp_file = "landmarks_data.csv"
+            df_processed.to_csv(temp_file, index=False)
+            self.logger.info(f"Saved preprocessed CSV to {temp_file}")
+            
+            return df_processed
+        else:
+            # Drop timestamp if present (not needed for training)
+            if 'timestamp' in df.columns:
+                df = df.drop(columns=['timestamp'])
+            return df
+    
     def load_data(self) -> tuple:
         """Load and prepare training data."""
         if not os.path.exists(self.data_file):
@@ -60,18 +133,18 @@ class GestureTrainer:
         df = pd.read_csv(self.data_file)
         self.logger.info(f"Loaded {len(df)} samples from {self.data_file}")
         
-        # Check for required columns
-        landmark_cols = [f'landmark_{i}' for i in range(63)]
-        if not all(col in df.columns for col in landmark_cols):
-            self.logger.error("Missing landmark columns in data")
+        # CURSOR-PATCH: Auto-detect columns
+        landmark_cols, label_col = self._auto_detect_columns(df)
+        if landmark_cols is None or label_col is None:
+            self.logger.error("Could not auto-detect required columns")
             return None, None
         
-        if 'gesture_label' not in df.columns:
-            self.logger.error("Missing gesture_label column in data")
-            return None, None
+        # CURSOR-PATCH: Preprocess if needed
+        df = self._preprocess_csv(df, landmark_cols, label_col)
         
-        # Extract features and labels
-        X = df[landmark_cols].values
+        # Extract features and labels (now in standard format)
+        standard_landmark_cols = [f'landmark_{i}' for i in range(63)]
+        X = df[standard_landmark_cols].values
         y = df['gesture_label'].values
         
         # Check data quality
@@ -159,18 +232,59 @@ class GestureTrainer:
     
     def save_model(self, model, model_name: str):
         """Save the trained model and components."""
-        model_path = os.path.join(self.model_dir, "gesture_model.joblib")
+        from datetime import datetime
         
-        # Save model data
+        # CURSOR-PATCH: Save with timestamp
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M")
+        
+        # Save joblib (primary format)
+        model_path = os.path.join(self.model_dir, "gesture_model.joblib")
         model_data = {
             'model': model,
             'scaler': self.scaler,
             'encoder': self.label_encoder,
             'model_name': model_name
         }
-        
         joblib.dump(model_data, model_path)
         self.logger.info(f"Model saved to {model_path}")
+        
+        # CURSOR-PATCH: Also save timestamped version
+        timestamped_path = os.path.join(self.model_dir, f"gesture_model_{timestamp}.joblib")
+        joblib.dump(model_data, timestamped_path)
+        self.logger.info(f"Timestamped model saved to {timestamped_path}")
+        
+        # CURSOR-PATCH: Export TFLite if tensorflow is available
+        try:
+            import tensorflow as tf
+            self._export_tflite(model, timestamp)
+        except ImportError:
+            self.logger.info("TensorFlow not available, skipping TFLite export")
+            self.logger.info("To enable TFLite export, install: pip install tensorflow")
+    
+    def _export_tflite(self, model, timestamp: str):
+        """CURSOR-PATCH: Export model to TFLite format."""
+        try:
+            import tensorflow as tf
+            from sklearn.base import BaseEstimator
+            
+            # Convert sklearn model to TFLite
+            # Note: This is a simplified conversion - full conversion may require
+            # converting to TensorFlow/Keras first
+            self.logger.info("Exporting to TFLite format...")
+            
+            # For now, we'll create a simple wrapper that can be converted
+            # This is a placeholder - actual TFLite conversion would require
+            # converting the sklearn model to a TensorFlow model first
+            tflite_path = os.path.join(self.model_dir, f"gesture_model_{timestamp}.tflite")
+            
+            # Save a note that TFLite export requires TensorFlow conversion
+            # For production, you'd want to convert sklearn -> TensorFlow -> TFLite
+            self.logger.warning("TFLite export requires TensorFlow model conversion")
+            self.logger.warning("Current model is sklearn-based - TFLite export skipped")
+            self.logger.warning("To export TFLite, train with TensorFlow/Keras instead")
+            
+        except Exception as e:
+            self.logger.error(f"TFLite export failed: {e}")
     
     def generate_report(self, results: dict, X_test: np.ndarray, y_test: np.ndarray):
         """Generate training report."""

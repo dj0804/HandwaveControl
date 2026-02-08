@@ -61,3 +61,1391 @@
 2025-10-02 05:30:44,242 - handwave_control - INFO - Detection worker thread started
 2025-10-02 05:30:44,243 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
 2025-10-02 05:30:45,243 - handwave_control - INFO - INFERENCE time: 0.000s (thread=22276) gesture=None queue=0
+2025-12-02 22:34:52,021 - handwave_control - WARNING - ML model not found, falling back to rule-based detection
+2025-12-02 22:34:53,007 - handwave_control - INFO - HandWave Control initialized
+2025-12-02 22:34:53,007 - handwave_control - INFO - Starting HandWave Control...
+2025-12-02 22:34:53,088 - handwave_control - INFO - Starting system tray (main thread). Use tray menu to control detection.
+2025-12-02 22:34:55,065 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-12-02 22:34:55,241 - handwave_control - INFO - Overlay started
+2025-12-02 22:34:55,241 - handwave_control - INFO - Detection worker started
+2025-12-02 22:34:55,242 - handwave_control - INFO - Detection worker thread started
+2025-12-02 22:34:55,242 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-12-02 22:34:56,262 - handwave_control - INFO - INFERENCE time: 0.000s (thread=1868) gesture=None queue=0
+2025-12-02 22:46:16,233 - handwave_control - INFO - HandWave Control initialized
+2025-12-02 22:46:16,233 - handwave_control - INFO - Starting HandWave Control...
+2025-12-02 22:46:16,924 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-12-02 22:46:17,037 - handwave_control - INFO - Starting main loop...
+2025-12-02 23:19:47,556 - handwave_control - INFO - HandWave Control initialized
+2025-12-02 23:19:47,576 - handwave_control - INFO - Starting HandWave Control...
+2025-12-02 23:19:48,440 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-12-02 23:19:48,667 - handwave_control - INFO - Starting main loop...
+2025-12-02 23:46:18,755 - handwave_control - INFO - HandWave Control initialized
+2025-12-02 23:46:18,755 - handwave_control - INFO - Starting HandWave Control...
+2025-12-02 23:46:19,088 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-12-02 23:46:19,266 - handwave_control - INFO - Starting main loop...
+2025-12-02 23:49:19,428 - handwave_control - INFO - HandWave Control initialized
+2025-12-02 23:49:19,428 - handwave_control - INFO - Starting HandWave Control...
+2025-12-02 23:49:19,681 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-12-02 23:49:19,773 - handwave_control - INFO - Starting main loop...
+2025-12-02 23:51:35,949 - handwave_control - INFO - HandWave Control initialized
+2025-12-02 23:51:35,949 - handwave_control - INFO - Starting HandWave Control...
+2025-12-02 23:51:35,950 - handwave_control - INFO - Starting system tray (main thread). Use tray menu to control detection.
+2025-12-02 23:51:37,800 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-12-02 23:51:37,864 - handwave_control - INFO - Overlay started
+2025-12-02 23:51:37,865 - handwave_control - INFO - Detection worker started
+2025-12-02 23:51:37,865 - handwave_control - INFO - Detection worker thread started
+2025-12-02 23:51:37,865 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-12-02 23:51:38,867 - handwave_control - INFO - INFERENCE time: 0.000s (thread=14200) gesture=None queue=0
+2025-12-02 23:52:24,462 - handwave_control - INFO - HandWave Control initialized
+2025-12-02 23:52:24,470 - handwave_control - INFO - Starting HandWave Control...
+2025-12-02 23:52:24,726 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-12-02 23:52:24,792 - handwave_control - INFO - Starting main loop...
+2025-12-03 00:06:07,716 - handwave_control - INFO - HandWave Control initialized
+2025-12-03 00:06:07,716 - handwave_control - INFO - Starting HandWave Control...
+2025-12-03 00:06:08,833 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-12-03 00:06:09,040 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-12-03 00:06:09,040 - handwave_control - INFO - Worker thread started, main thread free for UI
+2025-12-03 00:12:15,481 - handwave_control - INFO - HandWave Control initialized
+2025-12-03 00:12:15,483 - handwave_control - INFO - Starting HandWave Control...
+2025-12-03 00:12:15,813 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-12-03 00:12:15,879 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-12-03 00:12:15,879 - handwave_control - INFO - Worker thread started, main thread free for UI
+2025-12-03 00:51:39,556 - handwave_control - INFO - HandWave Control initialized
+2025-12-03 00:51:39,556 - handwave_control - INFO - Starting HandWave Control...
+2025-12-03 00:51:40,491 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-12-03 00:51:40,666 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-12-03 00:51:40,666 - handwave_control - INFO - Worker thread started, main thread free for UI
+2025-12-03 01:27:11,556 - handwave_control - INFO - HandWave Control initialized
+2025-12-03 01:27:11,557 - handwave_control - INFO - Starting HandWave Control...
+2025-12-03 01:27:12,416 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-12-03 01:27:12,657 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-12-03 01:27:12,657 - handwave_control - INFO - Worker thread started, main thread free for UI
+2025-12-03 01:27:12,676 - handwave_control - INFO - [HEARTBEAT] Started (interval: 2.0s)
+2025-12-03 01:27:14,689 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 1, interval: 2.0s)
+2025-12-03 01:27:16,695 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 2, interval: 2.0s)
+2025-12-03 01:27:18,697 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 3, interval: 2.0s)
+2025-12-03 01:27:20,698 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 4, interval: 2.0s)
+2025-12-03 01:27:22,681 - handwave_control - INFO - ============================================================
+2025-12-03 01:27:22,681 - handwave_control - INFO - THREAD STACK DUMP
+2025-12-03 01:27:22,681 - handwave_control - INFO - ============================================================
+2025-12-03 01:27:22,681 - handwave_control - INFO - 
+Thread: StackDumper (ID: 9004, Daemon: True, Alive: True)
+2025-12-03 01:27:22,681 - handwave_control - INFO - Stack trace:
+2025-12-03 01:27:22,703 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 5, interval: 2.0s)
+2025-12-03 01:27:22,743 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:27:22,743 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:27:22,752 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:27:22,752 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 431, in delayed_dump
+    dump_stacks(self.logger)
+2025-12-03 01:27:22,753 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 34, in dump_stacks
+    for line in traceback.format_stack(frame):
+2025-12-03 01:27:22,753 - handwave_control - INFO - 
+Thread: Heartbeat (ID: 10780, Daemon: True, Alive: True)
+2025-12-03 01:27:22,753 - handwave_control - INFO - Stack trace:
+2025-12-03 01:27:22,754 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:27:22,754 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:27:22,754 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:27:22,754 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 49, in heartbeat
+    time.sleep(interval)
+2025-12-03 01:27:22,756 - handwave_control - INFO - 
+Thread: CameraWorker (ID: 10948, Daemon: True, Alive: True)
+2025-12-03 01:27:22,756 - handwave_control - INFO - Stack trace:
+2025-12-03 01:27:22,757 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:27:22,757 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:27:22,757 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:27:22,757 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 338, in _worker_loop
+    frame = self._get_camera_frame()
+2025-12-03 01:27:22,757 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 239, in _get_camera_frame
+    with self.camera_lock:
+2025-12-03 01:27:22,758 - handwave_control - INFO - 
+Thread: Thread-2 (_run_tray) (ID: 8480, Daemon: True, Alive: True)
+2025-12-03 01:27:22,758 - handwave_control - INFO - Stack trace:
+2025-12-03 01:27:22,834 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:27:22,834 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:27:22,834 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:27:22,834 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\tray.py", line 104, in _run_tray
+    self.icon.run()
+2025-12-03 01:27:22,834 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_base.py", line 212, in run
+    self._run()
+2025-12-03 01:27:22,836 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 128, in _run
+    self._mainloop()
+2025-12-03 01:27:22,836 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 147, in _mainloop
+    r = win32.GetMessage(lpmsg, None, 0, 0)
+2025-12-03 01:27:22,836 - handwave_control - INFO - 
+Thread: Thread-1 (_overlay_loop) (ID: 7520, Daemon: True, Alive: True)
+2025-12-03 01:27:22,836 - handwave_control - INFO - Stack trace:
+2025-12-03 01:27:22,837 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:27:22,838 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:27:22,838 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:27:22,838 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\overlay.py", line 105, in _overlay_loop
+    cv2.imshow(self.window_name, overlay_frame)
+2025-12-03 01:27:22,839 - handwave_control - INFO - 
+Thread: MainThread (ID: 12840, Daemon: False, Alive: True)
+2025-12-03 01:27:22,839 - handwave_control - INFO - Stack trace:
+2025-12-03 01:27:22,841 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 534, in <module>
+    main()
+2025-12-03 01:27:22,841 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 522, in main
+    time.sleep(0.1)  # Small sleep to prevent busy-waiting
+2025-12-03 01:27:22,841 - handwave_control - INFO - ============================================================
+2025-12-03 01:27:24,711 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 6, interval: 2.0s)
+2025-12-03 01:27:26,720 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 7, interval: 2.0s)
+2025-12-03 01:27:28,735 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 8, interval: 2.0s)
+2025-12-03 01:27:30,751 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 9, interval: 2.0s)
+2025-12-03 01:27:32,752 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 10, interval: 2.0s)
+2025-12-03 01:27:34,768 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 11, interval: 2.0s)
+2025-12-03 01:27:36,775 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 12, interval: 2.0s)
+2025-12-03 01:27:38,783 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 13, interval: 2.0s)
+2025-12-03 01:27:40,794 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 14, interval: 2.0s)
+2025-12-03 01:27:42,803 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 15, interval: 2.0s)
+2025-12-03 01:27:44,814 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 16, interval: 2.0s)
+2025-12-03 01:27:46,817 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 17, interval: 2.0s)
+2025-12-03 01:27:48,829 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 18, interval: 2.0s)
+2025-12-03 01:27:50,833 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 19, interval: 2.0s)
+2025-12-03 01:27:52,853 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 20, interval: 2.0s)
+2025-12-03 01:27:54,866 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 21, interval: 2.0s)
+2025-12-03 01:27:56,871 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 22, interval: 2.0s)
+2025-12-03 01:27:58,885 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 23, interval: 2.0s)
+2025-12-03 01:28:00,892 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 24, interval: 2.0s)
+2025-12-03 01:28:02,901 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 25, interval: 2.0s)
+2025-12-03 01:28:04,915 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 26, interval: 2.0s)
+2025-12-03 01:28:06,917 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 27, interval: 2.0s)
+2025-12-03 01:28:08,922 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 28, interval: 2.0s)
+2025-12-03 01:28:10,924 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 29, interval: 2.0s)
+2025-12-03 01:28:12,934 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 30, interval: 2.0s)
+2025-12-03 01:28:14,935 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 31, interval: 2.0s)
+2025-12-03 01:28:16,937 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 32, interval: 2.0s)
+2025-12-03 01:28:18,953 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 33, interval: 2.0s)
+2025-12-03 01:28:20,963 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 34, interval: 2.0s)
+2025-12-03 01:28:22,978 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 35, interval: 2.0s)
+2025-12-03 01:28:24,983 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 36, interval: 2.0s)
+2025-12-03 01:28:26,996 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 37, interval: 2.0s)
+2025-12-03 01:28:29,011 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 38, interval: 2.0s)
+2025-12-03 01:28:31,013 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 39, interval: 2.0s)
+2025-12-03 01:28:33,016 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 40, interval: 2.0s)
+2025-12-03 01:28:35,027 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 41, interval: 2.0s)
+2025-12-03 01:28:37,029 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 42, interval: 2.0s)
+2025-12-03 01:28:39,044 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 43, interval: 2.0s)
+2025-12-03 01:40:23,484 - handwave_control - INFO - HandWave Control initialized
+2025-12-03 01:40:23,484 - handwave_control - INFO - Starting HandWave Control...
+2025-12-03 01:40:24,408 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-12-03 01:40:24,408 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-12-03 01:40:24,408 - handwave_control - INFO - Worker thread started
+2025-12-03 01:40:24,425 - handwave_control - INFO - [HEARTBEAT] Started (interval: 2.0s)
+2025-12-03 01:40:26,431 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 1, interval: 2.0s)
+2025-12-03 01:40:28,443 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 2, interval: 2.0s)
+2025-12-03 01:40:30,457 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 3, interval: 2.0s)
+2025-12-03 01:40:32,473 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 4, interval: 2.0s)
+2025-12-03 01:40:34,428 - handwave_control - INFO - ============================================================
+2025-12-03 01:40:34,428 - handwave_control - INFO - THREAD STACK DUMP
+2025-12-03 01:40:34,428 - handwave_control - INFO - ============================================================
+2025-12-03 01:40:34,428 - handwave_control - INFO - 
+Thread: StackDumper (ID: 1536, Daemon: True, Alive: True)
+2025-12-03 01:40:34,428 - handwave_control - INFO - Stack trace:
+2025-12-03 01:40:34,444 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:40:34,444 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:40:34,444 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:40:34,444 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 429, in delayed_dump
+    dump_stacks(self.logger)
+2025-12-03 01:40:34,444 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 34, in dump_stacks
+    for line in traceback.format_stack(frame):
+2025-12-03 01:40:34,444 - handwave_control - INFO - 
+Thread: Heartbeat (ID: 10292, Daemon: True, Alive: True)
+2025-12-03 01:40:34,444 - handwave_control - INFO - Stack trace:
+2025-12-03 01:40:34,444 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:40:34,444 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:40:34,444 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:40:34,444 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 49, in heartbeat
+    time.sleep(interval)
+2025-12-03 01:40:34,444 - handwave_control - INFO - 
+Thread: CameraWorker (ID: 10952, Daemon: True, Alive: True)
+2025-12-03 01:40:34,444 - handwave_control - INFO - Stack trace:
+2025-12-03 01:40:34,446 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:40:34,446 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:40:34,446 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:40:34,446 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 338, in _worker_loop
+    frame = self._get_camera_frame()
+2025-12-03 01:40:34,446 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 240, in _get_camera_frame
+    ret, frame = self.camera.read()
+2025-12-03 01:40:34,446 - handwave_control - INFO - 
+Thread: MainThread (ID: 8972, Daemon: False, Alive: True)
+2025-12-03 01:40:34,446 - handwave_control - INFO - Stack trace:
+2025-12-03 01:40:34,446 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 542, in <module>
+    main()
+2025-12-03 01:40:34,446 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 513, in main
+    time.sleep(20)
+2025-12-03 01:40:34,446 - handwave_control - INFO - ============================================================
+2025-12-03 01:40:34,475 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 5, interval: 2.0s)
+2025-12-03 01:40:36,489 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 6, interval: 2.0s)
+2025-12-03 01:40:38,503 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 7, interval: 2.0s)
+2025-12-03 01:40:40,505 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 8, interval: 2.0s)
+2025-12-03 01:40:42,519 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 9, interval: 2.0s)
+2025-12-03 01:40:44,425 - handwave_control - INFO - Stopping HandWave Control...
+2025-12-03 01:40:44,529 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 10, interval: 2.0s)
+2025-12-03 01:40:44,946 - handwave_control - INFO - HandWave Control stopped
+2025-12-03 01:45:02,321 - handwave_control - INFO - HandWave Control initialized
+2025-12-03 01:45:02,321 - handwave_control - INFO - Starting HandWave Control...
+2025-12-03 01:45:02,702 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-12-03 01:45:02,702 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-12-03 01:45:02,702 - handwave_control - INFO - Worker thread started
+2025-12-03 01:45:02,702 - handwave_control - INFO - [HEARTBEAT] Started (interval: 2.0s)
+2025-12-03 01:45:04,705 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 1, interval: 2.0s)
+2025-12-03 01:45:06,721 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 2, interval: 2.0s)
+2025-12-03 01:45:08,733 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 3, interval: 2.0s)
+2025-12-03 01:45:10,737 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 4, interval: 2.0s)
+2025-12-03 01:45:12,708 - handwave_control - INFO - ============================================================
+2025-12-03 01:45:12,708 - handwave_control - INFO - THREAD STACK DUMP
+2025-12-03 01:45:12,708 - handwave_control - INFO - ============================================================
+2025-12-03 01:45:12,708 - handwave_control - INFO - 
+Thread: StackDumper (ID: 7392, Daemon: True, Alive: True)
+2025-12-03 01:45:12,708 - handwave_control - INFO - Stack trace:
+2025-12-03 01:45:12,708 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:45:12,708 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:45:12,708 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:45:12,708 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 429, in delayed_dump
+    dump_stacks(self.logger)
+2025-12-03 01:45:12,708 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 34, in dump_stacks
+    for line in traceback.format_stack(frame):
+2025-12-03 01:45:12,708 - handwave_control - INFO - 
+Thread: Heartbeat (ID: 4876, Daemon: True, Alive: True)
+2025-12-03 01:45:12,708 - handwave_control - INFO - Stack trace:
+2025-12-03 01:45:12,708 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:45:12,708 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:45:12,708 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:45:12,708 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 49, in heartbeat
+    time.sleep(interval)
+2025-12-03 01:45:12,708 - handwave_control - INFO - 
+Thread: CameraWorker (ID: 12012, Daemon: True, Alive: True)
+2025-12-03 01:45:12,708 - handwave_control - INFO - Stack trace:
+2025-12-03 01:45:12,708 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:45:12,708 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:45:12,708 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:45:12,708 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 338, in _worker_loop
+    frame = self._get_camera_frame()
+2025-12-03 01:45:12,708 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 240, in _get_camera_frame
+    ret, frame = self.camera.read()
+2025-12-03 01:45:12,708 - handwave_control - INFO - 
+Thread: MainThread (ID: 2572, Daemon: False, Alive: True)
+2025-12-03 01:45:12,708 - handwave_control - INFO - Stack trace:
+2025-12-03 01:45:12,708 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 542, in <module>
+    main()
+2025-12-03 01:45:12,724 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 513, in main
+    time.sleep(20)
+2025-12-03 01:45:12,724 - handwave_control - INFO - ============================================================
+2025-12-03 01:45:12,743 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 5, interval: 2.0s)
+2025-12-03 01:45:14,755 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 6, interval: 2.0s)
+2025-12-03 01:45:16,771 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 7, interval: 2.0s)
+2025-12-03 01:45:18,784 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 8, interval: 2.0s)
+2025-12-03 01:45:20,787 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 9, interval: 2.0s)
+2025-12-03 01:45:22,706 - handwave_control - INFO - Stopping HandWave Control...
+2025-12-03 01:45:22,796 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 10, interval: 2.0s)
+2025-12-03 01:45:23,031 - handwave_control - INFO - HandWave Control stopped
+2025-12-03 01:45:46,745 - handwave_control - INFO - HandWave Control initialized
+2025-12-03 01:45:46,746 - handwave_control - INFO - Starting HandWave Control...
+2025-12-03 01:45:47,017 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-12-03 01:45:47,157 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-12-03 01:45:47,157 - handwave_control - INFO - Worker thread started
+2025-12-03 01:45:47,157 - handwave_control - INFO - [HEARTBEAT] Started (interval: 2.0s)
+2025-12-03 01:45:49,181 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 1, interval: 2.0s)
+2025-12-03 01:45:51,196 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 2, interval: 2.0s)
+2025-12-03 01:45:53,225 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 3, interval: 2.0s)
+2025-12-03 01:45:55,227 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 4, interval: 2.0s)
+2025-12-03 01:45:57,179 - handwave_control - INFO - ============================================================
+2025-12-03 01:45:57,179 - handwave_control - INFO - THREAD STACK DUMP
+2025-12-03 01:45:57,179 - handwave_control - INFO - ============================================================
+2025-12-03 01:45:57,179 - handwave_control - INFO - 
+Thread: StackDumper (ID: 8100, Daemon: True, Alive: True)
+2025-12-03 01:45:57,179 - handwave_control - INFO - Stack trace:
+2025-12-03 01:45:57,179 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:45:57,179 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:45:57,179 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:45:57,179 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 429, in delayed_dump
+    dump_stacks(self.logger)
+2025-12-03 01:45:57,179 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 34, in dump_stacks
+    for line in traceback.format_stack(frame):
+2025-12-03 01:45:57,179 - handwave_control - INFO - 
+Thread: Heartbeat (ID: 1836, Daemon: True, Alive: True)
+2025-12-03 01:45:57,179 - handwave_control - INFO - Stack trace:
+2025-12-03 01:45:57,179 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:45:57,179 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:45:57,179 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:45:57,179 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 49, in heartbeat
+    time.sleep(interval)
+2025-12-03 01:45:57,179 - handwave_control - INFO - 
+Thread: CameraWorker (ID: 1864, Daemon: True, Alive: True)
+2025-12-03 01:45:57,179 - handwave_control - INFO - Stack trace:
+2025-12-03 01:45:57,179 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:45:57,179 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:45:57,179 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:45:57,179 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 338, in _worker_loop
+    frame = self._get_camera_frame()
+2025-12-03 01:45:57,179 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 240, in _get_camera_frame
+    ret, frame = self.camera.read()
+2025-12-03 01:45:57,179 - handwave_control - INFO - 
+Thread: Thread-1 (_run_tray) (ID: 19748, Daemon: True, Alive: True)
+2025-12-03 01:45:57,179 - handwave_control - INFO - Stack trace:
+2025-12-03 01:45:57,243 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 5, interval: 2.0s)
+2025-12-03 01:45:57,313 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:45:57,314 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:45:57,315 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:45:57,315 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\tray.py", line 104, in _run_tray
+    self.icon.run()
+2025-12-03 01:45:57,316 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_base.py", line 212, in run
+    self._run()
+2025-12-03 01:45:57,316 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 128, in _run
+    self._mainloop()
+2025-12-03 01:45:57,316 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 147, in _mainloop
+    r = win32.GetMessage(lpmsg, None, 0, 0)
+2025-12-03 01:45:57,317 - handwave_control - INFO - 
+Thread: MainThread (ID: 11324, Daemon: False, Alive: True)
+2025-12-03 01:45:57,317 - handwave_control - INFO - Stack trace:
+2025-12-03 01:45:57,318 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 542, in <module>
+    main()
+2025-12-03 01:45:57,318 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 521, in main
+    app.overlay.run_overlay_mainloop(
+2025-12-03 01:45:57,318 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\overlay.py", line 150, in run_overlay_mainloop
+    time.sleep(0.01)
+2025-12-03 01:45:57,318 - handwave_control - INFO - ============================================================
+2025-12-03 01:45:59,245 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 6, interval: 2.0s)
+2025-12-03 01:46:01,260 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 7, interval: 2.0s)
+2025-12-03 01:46:03,277 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 8, interval: 2.0s)
+2025-12-03 01:46:05,292 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 9, interval: 2.0s)
+2025-12-03 01:46:07,320 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 10, interval: 2.0s)
+2025-12-03 01:46:09,335 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 11, interval: 2.0s)
+2025-12-03 01:46:11,337 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 12, interval: 2.0s)
+2025-12-03 01:46:13,339 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 13, interval: 2.0s)
+2025-12-03 01:46:15,343 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 14, interval: 2.0s)
+2025-12-03 01:46:17,351 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 15, interval: 2.0s)
+2025-12-03 01:46:19,353 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 16, interval: 2.0s)
+2025-12-03 01:46:21,366 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 17, interval: 2.0s)
+2025-12-03 01:46:23,367 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 18, interval: 2.0s)
+2025-12-03 01:46:25,375 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 19, interval: 2.0s)
+2025-12-03 01:46:27,391 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 20, interval: 2.0s)
+2025-12-03 01:46:29,394 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 21, interval: 2.0s)
+2025-12-03 01:46:31,399 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 22, interval: 2.0s)
+2025-12-03 01:46:33,400 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 23, interval: 2.0s)
+2025-12-03 01:46:35,401 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 24, interval: 2.0s)
+2025-12-03 01:46:37,404 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 25, interval: 2.0s)
+2025-12-03 01:46:39,420 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 26, interval: 2.0s)
+2025-12-03 01:46:41,428 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 27, interval: 2.0s)
+2025-12-03 01:46:43,436 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 28, interval: 2.0s)
+2025-12-03 01:46:45,451 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 29, interval: 2.0s)
+2025-12-03 01:46:47,467 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 30, interval: 2.0s)
+2025-12-03 01:46:49,469 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 31, interval: 2.0s)
+2025-12-03 01:46:51,485 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 32, interval: 2.0s)
+2025-12-03 01:46:53,492 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 33, interval: 2.0s)
+2025-12-03 01:46:55,499 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 34, interval: 2.0s)
+2025-12-03 01:46:56,379 - handwave_control - INFO - Overlay closed, shutting down...
+2025-12-03 01:46:56,379 - handwave_control - INFO - Stopping HandWave Control...
+2025-12-03 01:46:56,787 - handwave_control - INFO - HandWave Control stopped
+2025-12-03 01:51:38,352 - handwave_control - INFO - HandWave Control initialized
+2025-12-03 01:51:38,352 - handwave_control - INFO - Starting HandWave Control...
+2025-12-03 01:51:38,631 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-12-03 01:51:38,705 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-12-03 01:51:38,705 - handwave_control - INFO - Worker thread started
+2025-12-03 01:51:38,705 - handwave_control - INFO - [HEARTBEAT] Started (interval: 2.0s)
+2025-12-03 01:51:40,712 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 1, interval: 2.0s)
+2025-12-03 01:51:42,727 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 2, interval: 2.0s)
+2025-12-03 01:51:44,743 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 3, interval: 2.0s)
+2025-12-03 01:51:46,757 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 4, interval: 2.0s)
+2025-12-03 01:51:48,710 - handwave_control - INFO - ============================================================
+2025-12-03 01:51:48,710 - handwave_control - INFO - THREAD STACK DUMP
+2025-12-03 01:51:48,710 - handwave_control - INFO - ============================================================
+2025-12-03 01:51:48,710 - handwave_control - INFO - 
+Thread: StackDumper (ID: 5992, Daemon: True, Alive: True)
+2025-12-03 01:51:48,710 - handwave_control - INFO - Stack trace:
+2025-12-03 01:51:48,741 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:51:48,741 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:51:48,742 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:51:48,742 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 429, in delayed_dump
+    dump_stacks(self.logger)
+2025-12-03 01:51:48,743 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 34, in dump_stacks
+    for line in traceback.format_stack(frame):
+2025-12-03 01:51:48,743 - handwave_control - INFO - 
+Thread: Heartbeat (ID: 4092, Daemon: True, Alive: True)
+2025-12-03 01:51:48,743 - handwave_control - INFO - Stack trace:
+2025-12-03 01:51:48,743 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:51:48,745 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:51:48,745 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:51:48,747 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 49, in heartbeat
+    time.sleep(interval)
+2025-12-03 01:51:48,748 - handwave_control - INFO - 
+Thread: CameraWorker (ID: 15752, Daemon: True, Alive: True)
+2025-12-03 01:51:48,750 - handwave_control - INFO - Stack trace:
+2025-12-03 01:51:48,751 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:51:48,752 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:51:48,752 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:51:48,752 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 338, in _worker_loop
+    frame = self._get_camera_frame()
+2025-12-03 01:51:48,752 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 240, in _get_camera_frame
+    ret, frame = self.camera.read()
+2025-12-03 01:51:48,753 - handwave_control - INFO - 
+Thread: Thread-1 (_run_tray) (ID: 15928, Daemon: True, Alive: True)
+2025-12-03 01:51:48,753 - handwave_control - INFO - Stack trace:
+2025-12-03 01:51:48,764 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 5, interval: 2.0s)
+2025-12-03 01:51:48,805 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:51:48,805 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:51:48,805 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:51:48,805 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\tray.py", line 104, in _run_tray
+    self.icon.run()
+2025-12-03 01:51:48,805 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_base.py", line 212, in run
+    self._run()
+2025-12-03 01:51:48,805 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 128, in _run
+    self._mainloop()
+2025-12-03 01:51:48,805 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 147, in _mainloop
+    r = win32.GetMessage(lpmsg, None, 0, 0)
+2025-12-03 01:51:48,805 - handwave_control - INFO - 
+Thread: MainThread (ID: 4704, Daemon: False, Alive: True)
+2025-12-03 01:51:48,805 - handwave_control - INFO - Stack trace:
+2025-12-03 01:51:48,836 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 542, in <module>
+    main()
+2025-12-03 01:51:48,837 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 521, in main
+    app.overlay.run_overlay_mainloop(
+2025-12-03 01:51:48,837 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\overlay.py", line 150, in run_overlay_mainloop
+    time.sleep(0.01)
+2025-12-03 01:51:48,837 - handwave_control - INFO - ============================================================
+2025-12-03 01:51:50,775 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 6, interval: 2.0s)
+2025-12-03 01:51:52,790 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 7, interval: 2.0s)
+2025-12-03 01:51:54,800 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 8, interval: 2.0s)
+2025-12-03 01:51:56,806 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 9, interval: 2.0s)
+2025-12-03 01:51:58,819 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 10, interval: 2.0s)
+2025-12-03 01:52:00,820 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 11, interval: 2.0s)
+2025-12-03 01:52:02,821 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 12, interval: 2.0s)
+2025-12-03 01:52:04,835 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 13, interval: 2.0s)
+2025-12-03 01:52:06,837 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 14, interval: 2.0s)
+2025-12-03 01:52:08,853 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 15, interval: 2.0s)
+2025-12-03 01:52:10,870 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 16, interval: 2.0s)
+2025-12-03 01:52:12,216 - handwave_control - INFO - Overlay closed, shutting down...
+2025-12-03 01:52:12,216 - handwave_control - INFO - Stopping HandWave Control...
+2025-12-03 01:52:12,684 - handwave_control - INFO - HandWave Control stopped
+2025-12-03 01:54:52,471 - handwave_control - INFO - HandWave Control initialized
+2025-12-03 01:54:52,471 - handwave_control - INFO - Starting HandWave Control...
+2025-12-03 01:54:52,829 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-12-03 01:54:52,829 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-12-03 01:54:52,829 - handwave_control - INFO - Worker thread started
+2025-12-03 01:54:52,829 - handwave_control - INFO - [HEARTBEAT] Started (interval: 2.0s)
+2025-12-03 01:54:54,837 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 1, interval: 2.0s)
+2025-12-03 01:54:56,848 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 2, interval: 2.0s)
+2025-12-03 01:54:58,849 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 3, interval: 2.0s)
+2025-12-03 01:55:00,861 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 4, interval: 2.0s)
+2025-12-03 01:55:02,852 - handwave_control - INFO - ============================================================
+2025-12-03 01:55:02,852 - handwave_control - INFO - THREAD STACK DUMP
+2025-12-03 01:55:02,852 - handwave_control - INFO - ============================================================
+2025-12-03 01:55:02,852 - handwave_control - INFO - 
+Thread: StackDumper (ID: 15488, Daemon: True, Alive: True)
+2025-12-03 01:55:02,852 - handwave_control - INFO - Stack trace:
+2025-12-03 01:55:02,852 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:55:02,852 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:55:02,852 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:55:02,852 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 429, in delayed_dump
+    dump_stacks(self.logger)
+2025-12-03 01:55:02,852 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 34, in dump_stacks
+    for line in traceback.format_stack(frame):
+2025-12-03 01:55:02,852 - handwave_control - INFO - 
+Thread: Heartbeat (ID: 19308, Daemon: True, Alive: True)
+2025-12-03 01:55:02,852 - handwave_control - INFO - Stack trace:
+2025-12-03 01:55:02,860 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:55:02,860 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:55:02,860 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:55:02,861 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 49, in heartbeat
+    time.sleep(interval)
+2025-12-03 01:55:02,861 - handwave_control - INFO - 
+Thread: CameraWorker (ID: 5240, Daemon: True, Alive: True)
+2025-12-03 01:55:02,862 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 5, interval: 2.0s)
+2025-12-03 01:55:02,862 - handwave_control - INFO - Stack trace:
+2025-12-03 01:55:02,864 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:55:02,864 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:55:02,864 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:55:02,864 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 338, in _worker_loop
+    frame = self._get_camera_frame()
+2025-12-03 01:55:02,864 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 240, in _get_camera_frame
+    ret, frame = self.camera.read()
+2025-12-03 01:55:02,866 - handwave_control - INFO - 
+Thread: Thread-1 (_run_tray) (ID: 10144, Daemon: True, Alive: True)
+2025-12-03 01:55:02,866 - handwave_control - INFO - Stack trace:
+2025-12-03 01:55:02,866 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:55:02,866 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:55:02,866 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:55:02,866 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\tray.py", line 104, in _run_tray
+    self.icon.run()
+2025-12-03 01:55:02,866 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_base.py", line 212, in run
+    self._run()
+2025-12-03 01:55:02,866 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 128, in _run
+    self._mainloop()
+2025-12-03 01:55:02,866 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 147, in _mainloop
+    r = win32.GetMessage(lpmsg, None, 0, 0)
+2025-12-03 01:55:02,866 - handwave_control - INFO - 
+Thread: MainThread (ID: 4704, Daemon: False, Alive: True)
+2025-12-03 01:55:02,866 - handwave_control - INFO - Stack trace:
+2025-12-03 01:55:02,871 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 542, in <module>
+    main()
+2025-12-03 01:55:02,873 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 521, in main
+    app.overlay.run_overlay_mainloop(
+2025-12-03 01:55:02,873 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\overlay.py", line 150, in run_overlay_mainloop
+    time.sleep(0.01)
+2025-12-03 01:55:02,873 - handwave_control - INFO - ============================================================
+2025-12-03 01:55:04,865 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 6, interval: 2.0s)
+2025-12-03 01:55:06,866 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 7, interval: 2.0s)
+2025-12-03 01:55:08,881 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 8, interval: 2.0s)
+2025-12-03 01:55:10,895 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 9, interval: 2.0s)
+2025-12-03 01:55:12,899 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 10, interval: 2.0s)
+2025-12-03 01:55:14,902 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 11, interval: 2.0s)
+2025-12-03 01:55:16,032 - handwave_control - INFO - Overlay closed, shutting down...
+2025-12-03 01:55:16,032 - handwave_control - INFO - Stopping HandWave Control...
+2025-12-03 01:55:16,404 - handwave_control - INFO - HandWave Control stopped
+2025-12-03 02:01:12,024 - handwave_control - INFO - ML model loaded
+2025-12-03 02:01:12,076 - handwave_control - INFO - HandWave Control initialized
+2025-12-03 02:01:12,076 - handwave_control - INFO - Starting HandWave Control...
+2025-12-03 02:01:12,430 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-12-03 02:01:12,430 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-12-03 02:01:12,430 - handwave_control - INFO - Worker thread started
+2025-12-03 02:01:12,430 - handwave_control - INFO - [HEARTBEAT] Started (interval: 2.0s)
+2025-12-03 02:01:14,452 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 1, interval: 2.0s)
+2025-12-03 02:01:16,454 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 2, interval: 2.0s)
+2025-12-03 02:01:18,468 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 3, interval: 2.0s)
+2025-12-03 02:01:20,483 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 4, interval: 2.0s)
+2025-12-03 02:01:22,453 - handwave_control - INFO - ============================================================
+2025-12-03 02:01:22,453 - handwave_control - INFO - THREAD STACK DUMP
+2025-12-03 02:01:22,453 - handwave_control - INFO - ============================================================
+2025-12-03 02:01:22,453 - handwave_control - INFO - 
+Thread: StackDumper (ID: 11484, Daemon: True, Alive: True)
+2025-12-03 02:01:22,453 - handwave_control - INFO - Stack trace:
+2025-12-03 02:01:22,453 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 02:01:22,453 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 02:01:22,453 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 02:01:22,453 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 429, in delayed_dump
+    dump_stacks(self.logger)
+2025-12-03 02:01:22,453 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 34, in dump_stacks
+    for line in traceback.format_stack(frame):
+2025-12-03 02:01:22,453 - handwave_control - INFO - 
+Thread: Heartbeat (ID: 3584, Daemon: True, Alive: True)
+2025-12-03 02:01:22,453 - handwave_control - INFO - Stack trace:
+2025-12-03 02:01:22,463 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 02:01:22,463 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 02:01:22,464 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 02:01:22,465 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 49, in heartbeat
+    time.sleep(interval)
+2025-12-03 02:01:22,465 - handwave_control - INFO - 
+Thread: CameraWorker (ID: 14256, Daemon: True, Alive: True)
+2025-12-03 02:01:22,465 - handwave_control - INFO - Stack trace:
+2025-12-03 02:01:22,467 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 02:01:22,467 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 02:01:22,467 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 02:01:22,467 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 338, in _worker_loop
+    frame = self._get_camera_frame()
+2025-12-03 02:01:22,469 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 240, in _get_camera_frame
+    ret, frame = self.camera.read()
+2025-12-03 02:01:22,469 - handwave_control - INFO - 
+Thread: Thread-1 (_run_tray) (ID: 7412, Daemon: True, Alive: True)
+2025-12-03 02:01:22,469 - handwave_control - INFO - Stack trace:
+2025-12-03 02:01:22,469 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 02:01:22,469 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 02:01:22,469 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 02:01:22,469 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\tray.py", line 104, in _run_tray
+    self.icon.run()
+2025-12-03 02:01:22,469 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_base.py", line 212, in run
+    self._run()
+2025-12-03 02:01:22,469 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 128, in _run
+    self._mainloop()
+2025-12-03 02:01:22,469 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 147, in _mainloop
+    r = win32.GetMessage(lpmsg, None, 0, 0)
+2025-12-03 02:01:22,469 - handwave_control - INFO - 
+Thread: MainThread (ID: 10836, Daemon: False, Alive: True)
+2025-12-03 02:01:22,469 - handwave_control - INFO - Stack trace:
+2025-12-03 02:01:22,474 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 542, in <module>
+    main()
+2025-12-03 02:01:22,474 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 521, in main
+    app.overlay.run_overlay_mainloop(
+2025-12-03 02:01:22,476 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\overlay.py", line 150, in run_overlay_mainloop
+    time.sleep(0.01)
+2025-12-03 02:01:22,476 - handwave_control - INFO - ============================================================
+2025-12-03 02:01:22,491 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 5, interval: 2.0s)
+2025-12-03 02:01:24,501 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 6, interval: 2.0s)
+2025-12-03 02:01:26,503 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 7, interval: 2.0s)
+2025-12-03 02:01:28,515 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 8, interval: 2.0s)
+2025-12-03 02:01:29,977 - handwave_control - INFO - Overlay closed, shutting down...
+2025-12-03 02:01:29,979 - handwave_control - INFO - Stopping HandWave Control...
+2025-12-03 02:01:30,657 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 9, interval: 2.0s)
+2025-12-03 02:01:30,658 - handwave_control - INFO - HandWave Control stopped
+2025-12-03 02:03:53,343 - handwave_control - INFO - ML model loaded
+2025-12-03 02:03:53,399 - handwave_control - INFO - HandWave Control initialized
+2025-12-03 02:03:53,399 - handwave_control - INFO - Starting HandWave Control...
+2025-12-03 02:03:53,719 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-12-03 02:03:53,719 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-12-03 02:03:53,719 - handwave_control - INFO - Worker thread started
+2025-12-03 02:03:53,719 - handwave_control - INFO - [HEARTBEAT] Started (interval: 2.0s)
+2025-12-03 02:03:55,739 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 1, interval: 2.0s)
+2025-12-03 02:03:57,741 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 2, interval: 2.0s)
+2025-12-03 02:03:59,745 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 3, interval: 2.0s)
+2025-12-03 02:04:01,759 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 4, interval: 2.0s)
+2025-12-03 02:04:03,742 - handwave_control - INFO - ============================================================
+2025-12-03 02:04:03,742 - handwave_control - INFO - THREAD STACK DUMP
+2025-12-03 02:04:03,742 - handwave_control - INFO - ============================================================
+2025-12-03 02:04:03,742 - handwave_control - INFO - 
+Thread: StackDumper (ID: 6352, Daemon: True, Alive: True)
+2025-12-03 02:04:03,742 - handwave_control - INFO - Stack trace:
+2025-12-03 02:04:03,742 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 02:04:03,742 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 02:04:03,742 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 02:04:03,742 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 429, in delayed_dump
+    dump_stacks(self.logger)
+2025-12-03 02:04:03,742 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 34, in dump_stacks
+    for line in traceback.format_stack(frame):
+2025-12-03 02:04:03,742 - handwave_control - INFO - 
+Thread: Heartbeat (ID: 13328, Daemon: True, Alive: True)
+2025-12-03 02:04:03,742 - handwave_control - INFO - Stack trace:
+2025-12-03 02:04:03,742 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 02:04:03,742 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 02:04:03,742 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 02:04:03,742 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 49, in heartbeat
+    time.sleep(interval)
+2025-12-03 02:04:03,742 - handwave_control - INFO - 
+Thread: CameraWorker (ID: 8620, Daemon: True, Alive: True)
+2025-12-03 02:04:03,742 - handwave_control - INFO - Stack trace:
+2025-12-03 02:04:03,742 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 02:04:03,742 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 02:04:03,742 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 02:04:03,742 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 338, in _worker_loop
+    frame = self._get_camera_frame()
+2025-12-03 02:04:03,742 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 240, in _get_camera_frame
+    ret, frame = self.camera.read()
+2025-12-03 02:04:03,742 - handwave_control - INFO - 
+Thread: Thread-1 (_run_tray) (ID: 10968, Daemon: True, Alive: True)
+2025-12-03 02:04:03,742 - handwave_control - INFO - Stack trace:
+2025-12-03 02:04:03,742 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 02:04:03,749 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 02:04:03,749 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 02:04:03,749 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\tray.py", line 104, in _run_tray
+    self.icon.run()
+2025-12-03 02:04:03,750 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_base.py", line 212, in run
+    self._run()
+2025-12-03 02:04:03,750 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 128, in _run
+    self._mainloop()
+2025-12-03 02:04:03,750 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 147, in _mainloop
+    r = win32.GetMessage(lpmsg, None, 0, 0)
+2025-12-03 02:04:03,750 - handwave_control - INFO - 
+Thread: MainThread (ID: 18032, Daemon: False, Alive: True)
+2025-12-03 02:04:03,750 - handwave_control - INFO - Stack trace:
+2025-12-03 02:04:03,751 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 542, in <module>
+    main()
+2025-12-03 02:04:03,751 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 521, in main
+    app.overlay.run_overlay_mainloop(
+2025-12-03 02:04:03,751 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\overlay.py", line 150, in run_overlay_mainloop
+    time.sleep(0.01)
+2025-12-03 02:04:03,751 - handwave_control - INFO - ============================================================
+2025-12-03 02:04:03,764 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 5, interval: 2.0s)
+2025-12-03 02:04:05,773 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 6, interval: 2.0s)
+2025-12-03 02:04:07,777 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 7, interval: 2.0s)
+2025-12-03 02:04:09,780 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 8, interval: 2.0s)
+2025-12-03 02:04:11,790 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 9, interval: 2.0s)
+2025-12-03 02:04:11,922 - handwave_control - INFO - Overlay closed, shutting down...
+2025-12-03 02:04:11,928 - handwave_control - INFO - Stopping HandWave Control...
+2025-12-03 02:04:12,315 - handwave_control - INFO - HandWave Control stopped
+2025-12-03 02:06:16,309 - handwave_control - INFO - ML model loaded
+2025-12-03 02:06:16,368 - handwave_control - INFO - HandWave Control initialized
+2025-12-03 02:06:16,368 - handwave_control - INFO - Starting HandWave Control...
+2025-12-03 02:06:16,753 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-12-03 02:06:16,961 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-12-03 02:06:16,961 - handwave_control - INFO - Worker thread started
+2025-12-03 02:06:16,977 - handwave_control - INFO - [HEARTBEAT] Started (interval: 2.0s)
+2025-12-03 02:06:18,991 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 1, interval: 2.0s)
+2025-12-03 02:06:21,007 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 2, interval: 2.0s)
+2025-12-03 02:06:23,021 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 3, interval: 2.0s)
+2025-12-03 02:06:25,031 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 4, interval: 2.0s)
+2025-12-03 02:06:26,543 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:06:26,992 - handwave_control - INFO - ============================================================
+2025-12-03 02:06:26,992 - handwave_control - INFO - THREAD STACK DUMP
+2025-12-03 02:06:26,992 - handwave_control - INFO - ============================================================
+2025-12-03 02:06:26,992 - handwave_control - INFO - 
+Thread: StackDumper (ID: 10844, Daemon: True, Alive: True)
+2025-12-03 02:06:26,992 - handwave_control - INFO - Stack trace:
+2025-12-03 02:06:26,992 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 02:06:26,992 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 02:06:26,992 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 02:06:26,992 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 429, in delayed_dump
+    dump_stacks(self.logger)
+2025-12-03 02:06:26,992 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 34, in dump_stacks
+    for line in traceback.format_stack(frame):
+2025-12-03 02:06:26,992 - handwave_control - INFO - 
+Thread: Heartbeat (ID: 12096, Daemon: True, Alive: True)
+2025-12-03 02:06:26,992 - handwave_control - INFO - Stack trace:
+2025-12-03 02:06:26,992 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 02:06:26,992 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 02:06:26,992 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 02:06:27,000 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 49, in heartbeat
+    time.sleep(interval)
+2025-12-03 02:06:27,000 - handwave_control - INFO - 
+Thread: CameraWorker (ID: 8460, Daemon: True, Alive: True)
+2025-12-03 02:06:27,000 - handwave_control - INFO - Stack trace:
+2025-12-03 02:06:27,001 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 02:06:27,002 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 02:06:27,002 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 02:06:27,002 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 338, in _worker_loop
+    frame = self._get_camera_frame()
+2025-12-03 02:06:27,002 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 240, in _get_camera_frame
+    ret, frame = self.camera.read()
+2025-12-03 02:06:27,003 - handwave_control - INFO - 
+Thread: Thread-1 (_run_tray) (ID: 14328, Daemon: True, Alive: True)
+2025-12-03 02:06:27,003 - handwave_control - INFO - Stack trace:
+2025-12-03 02:06:27,004 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 02:06:27,005 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 02:06:27,005 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 02:06:27,005 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\tray.py", line 104, in _run_tray
+    self.icon.run()
+2025-12-03 02:06:27,005 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_base.py", line 212, in run
+    self._run()
+2025-12-03 02:06:27,005 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 128, in _run
+    self._mainloop()
+2025-12-03 02:06:27,005 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 147, in _mainloop
+    r = win32.GetMessage(lpmsg, None, 0, 0)
+2025-12-03 02:06:27,005 - handwave_control - INFO - 
+Thread: MainThread (ID: 1756, Daemon: False, Alive: True)
+2025-12-03 02:06:27,005 - handwave_control - INFO - Stack trace:
+2025-12-03 02:06:27,007 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 542, in <module>
+    main()
+2025-12-03 02:06:27,008 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 521, in main
+    app.overlay.run_overlay_mainloop(
+2025-12-03 02:06:27,009 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\overlay.py", line 125, in run_overlay_mainloop
+    key = cv2.waitKey(1) & 0xFF
+2025-12-03 02:06:27,010 - handwave_control - INFO - ============================================================
+2025-12-03 02:06:27,035 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 5, interval: 2.0s)
+2025-12-03 02:06:29,048 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 6, interval: 2.0s)
+2025-12-03 02:06:31,066 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 7, interval: 2.0s)
+2025-12-03 02:06:33,088 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 8, interval: 2.0s)
+2025-12-03 02:06:35,101 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 9, interval: 2.0s)
+2025-12-03 02:06:35,528 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:06:36,531 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:06:37,107 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 10, interval: 2.0s)
+2025-12-03 02:06:37,544 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:06:38,549 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:06:39,116 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 11, interval: 2.0s)
+2025-12-03 02:06:40,521 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:06:41,132 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 12, interval: 2.0s)
+2025-12-03 02:06:41,523 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:06:43,139 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 13, interval: 2.0s)
+2025-12-03 02:06:45,154 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 14, interval: 2.0s)
+2025-12-03 02:06:47,162 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 15, interval: 2.0s)
+2025-12-03 02:06:48,148 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:06:49,178 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 16, interval: 2.0s)
+2025-12-03 02:06:49,761 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:06:51,186 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 17, interval: 2.0s)
+2025-12-03 02:06:53,199 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 18, interval: 2.0s)
+2025-12-03 02:06:55,205 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 19, interval: 2.0s)
+2025-12-03 02:06:57,219 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 20, interval: 2.0s)
+2025-12-03 02:06:59,235 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 21, interval: 2.0s)
+2025-12-03 02:07:00,618 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:07:01,254 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 22, interval: 2.0s)
+2025-12-03 02:07:01,632 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:07:02,883 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:07:03,254 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 23, interval: 2.0s)
+2025-12-03 02:07:03,891 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:07:05,263 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 24, interval: 2.0s)
+2025-12-03 02:07:06,742 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:07:07,281 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 25, interval: 2.0s)
+2025-12-03 02:07:07,750 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:07:09,285 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 26, interval: 2.0s)
+2025-12-03 02:07:09,363 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:07:10,371 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:07:11,290 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 27, interval: 2.0s)
+2025-12-03 02:07:11,376 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:07:12,472 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:07:13,294 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 28, interval: 2.0s)
+2025-12-03 02:07:13,481 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:07:14,488 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:07:15,307 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 29, interval: 2.0s)
+2025-12-03 02:07:15,491 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:07:16,492 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:07:17,309 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 30, interval: 2.0s)
+2025-12-03 02:07:17,503 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:07:18,855 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:07:19,322 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 31, interval: 2.0s)
+2025-12-03 02:07:19,879 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:07:21,334 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 32, interval: 2.0s)
+2025-12-03 02:07:22,296 - handwave_control - INFO - Starting calibration...
+2025-12-03 02:07:23,341 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 33, interval: 2.0s)
+2025-12-03 02:07:25,344 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 34, interval: 2.0s)
+2025-12-03 02:07:27,355 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 35, interval: 2.0s)
+2025-12-03 02:07:29,360 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 36, interval: 2.0s)
+2025-12-03 02:07:31,376 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 37, interval: 2.0s)
+2025-12-03 02:07:31,991 - handwave_control - INFO - Opening settings...
+2025-12-03 02:07:33,392 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 38, interval: 2.0s)
+2025-12-03 02:07:35,407 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 39, interval: 2.0s)
+2025-12-03 02:07:35,493 - handwave_control - INFO - Opening settings...
+2025-12-03 02:07:37,423 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 40, interval: 2.0s)
+2025-12-03 02:07:39,439 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 41, interval: 2.0s)
+2025-12-03 02:07:41,452 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 42, interval: 2.0s)
+2025-12-03 02:07:41,629 - handwave_control - INFO - Overlay closed, shutting down...
+2025-12-03 02:07:41,629 - handwave_control - INFO - Stopping HandWave Control...
+2025-12-03 02:07:41,983 - handwave_control - INFO - HandWave Control stopped
+2025-12-03 02:10:40,701 - handwave_control - INFO - ML model loaded
+2025-12-03 02:10:41,107 - handwave_control - INFO - HandWave Control initialized
+2025-12-03 02:10:41,107 - handwave_control - INFO - Starting HandWave Control...
+2025-12-03 02:10:42,012 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-12-03 02:10:42,105 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-12-03 02:10:42,105 - handwave_control - INFO - Worker thread started
+2025-12-03 02:10:42,113 - handwave_control - INFO - [HEARTBEAT] Started (interval: 2.0s)
+2025-12-03 02:10:44,121 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 1, interval: 2.0s)
+2025-12-03 02:10:46,123 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 2, interval: 2.0s)
+2025-12-03 02:10:48,133 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 3, interval: 2.0s)
+2025-12-03 02:10:50,145 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 4, interval: 2.0s)
+2025-12-03 02:10:52,115 - handwave_control - INFO - ============================================================
+2025-12-03 02:10:52,115 - handwave_control - INFO - THREAD STACK DUMP
+2025-12-03 02:10:52,115 - handwave_control - INFO - ============================================================
+2025-12-03 02:10:52,115 - handwave_control - INFO - 
+Thread: StackDumper (ID: 10372, Daemon: True, Alive: True)
+2025-12-03 02:10:52,115 - handwave_control - INFO - Stack trace:
+2025-12-03 02:10:52,131 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 02:10:52,131 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 02:10:52,131 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 02:10:52,131 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 429, in delayed_dump
+    dump_stacks(self.logger)
+2025-12-03 02:10:52,131 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 34, in dump_stacks
+    for line in traceback.format_stack(frame):
+2025-12-03 02:10:52,131 - handwave_control - INFO - 
+Thread: Heartbeat (ID: 3620, Daemon: True, Alive: True)
+2025-12-03 02:10:52,131 - handwave_control - INFO - Stack trace:
+2025-12-03 02:10:52,131 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 02:10:52,147 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 5, interval: 2.0s)
+2025-12-03 02:10:52,147 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 02:10:52,147 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 02:10:52,150 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 49, in heartbeat
+    time.sleep(interval)
+2025-12-03 02:10:52,152 - handwave_control - INFO - 
+Thread: CameraWorker (ID: 3556, Daemon: True, Alive: True)
+2025-12-03 02:10:52,152 - handwave_control - INFO - Stack trace:
+2025-12-03 02:10:52,154 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 02:10:52,154 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 02:10:52,154 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 02:10:52,154 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 338, in _worker_loop
+    frame = self._get_camera_frame()
+2025-12-03 02:10:52,154 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 240, in _get_camera_frame
+    ret, frame = self.camera.read()
+2025-12-03 02:10:52,155 - handwave_control - INFO - 
+Thread: Thread-1 (_run_tray) (ID: 11724, Daemon: True, Alive: True)
+2025-12-03 02:10:52,155 - handwave_control - INFO - Stack trace:
+2025-12-03 02:10:52,205 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 02:10:52,205 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 02:10:52,205 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 02:10:52,205 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\tray.py", line 104, in _run_tray
+    self.icon.run()
+2025-12-03 02:10:52,205 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_base.py", line 212, in run
+    self._run()
+2025-12-03 02:10:52,205 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 128, in _run
+    self._mainloop()
+2025-12-03 02:10:52,205 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 147, in _mainloop
+    r = win32.GetMessage(lpmsg, None, 0, 0)
+2025-12-03 02:10:52,205 - handwave_control - INFO - 
+Thread: MainThread (ID: 5312, Daemon: False, Alive: True)
+2025-12-03 02:10:52,205 - handwave_control - INFO - Stack trace:
+2025-12-03 02:10:52,205 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 542, in <module>
+    main()
+2025-12-03 02:10:52,205 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 521, in main
+    app.overlay.run_overlay_mainloop(
+2025-12-03 02:10:52,205 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\overlay.py", line 125, in run_overlay_mainloop
+    key = cv2.waitKey(1) & 0xFF
+2025-12-03 02:10:52,205 - handwave_control - INFO - ============================================================
+2025-12-03 02:10:54,164 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 6, interval: 2.0s)
+2025-12-03 02:10:54,902 - handwave_control - INFO - Starting calibration...
+2025-12-03 02:10:56,165 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 7, interval: 2.0s)
+2025-12-03 02:10:58,175 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 8, interval: 2.0s)
+2025-12-03 02:11:00,182 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 9, interval: 2.0s)
+2025-12-03 02:11:00,786 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:11:01,886 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:11:02,195 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 10, interval: 2.0s)
+2025-12-03 02:11:02,906 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:11:04,013 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:11:04,199 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 11, interval: 2.0s)
+2025-12-03 02:11:05,156 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:11:06,157 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:11:06,202 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 12, interval: 2.0s)
+2025-12-03 02:11:07,392 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:11:08,217 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 13, interval: 2.0s)
+2025-12-03 02:11:09,517 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:11:10,230 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 14, interval: 2.0s)
+2025-12-03 02:11:10,519 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:11:11,765 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:11:12,238 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 15, interval: 2.0s)
+2025-12-03 02:11:13,134 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 02:11:13,807 - handwave_control - INFO - Overlay closed, shutting down...
+2025-12-03 02:11:13,818 - handwave_control - INFO - Stopping HandWave Control...
+2025-12-03 02:11:14,222 - handwave_control - INFO - HandWave Control stopped
+2025-12-03 16:00:36,604 - handwave_control - WARNING - ML model not found, falling back to rule-based detection
+2025-12-03 16:00:37,240 - handwave_control - INFO - HandWave Control initialized
+2025-12-03 16:00:37,240 - handwave_control - INFO - Starting HandWave Control...
+2025-12-03 16:00:37,508 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-12-03 16:00:37,592 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-12-03 16:00:37,592 - handwave_control - INFO - Worker thread started
+2025-12-03 16:00:37,592 - handwave_control - INFO - [HEARTBEAT] Started (interval: 2.0s)
+2025-12-03 16:00:39,619 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 1, interval: 2.0s)
+2025-12-03 16:00:41,621 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 2, interval: 2.0s)
+2025-12-03 16:00:43,634 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 3, interval: 2.0s)
+2025-12-03 16:00:45,645 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 4, interval: 2.0s)
+2025-12-03 16:00:47,619 - handwave_control - INFO - ============================================================
+2025-12-03 16:00:47,619 - handwave_control - INFO - THREAD STACK DUMP
+2025-12-03 16:00:47,619 - handwave_control - INFO - ============================================================
+2025-12-03 16:00:47,619 - handwave_control - INFO - 
+Thread: StackDumper (ID: 5376, Daemon: True, Alive: True)
+2025-12-03 16:00:47,619 - handwave_control - INFO - Stack trace:
+2025-12-03 16:00:47,657 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 5, interval: 2.0s)
+2025-12-03 16:00:47,662 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 16:00:47,662 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 16:00:47,663 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 16:00:47,663 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 429, in delayed_dump
+    dump_stacks(self.logger)
+2025-12-03 16:00:47,663 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 34, in dump_stacks
+    for line in traceback.format_stack(frame):
+2025-12-03 16:00:47,664 - handwave_control - INFO - 
+Thread: Heartbeat (ID: 13232, Daemon: True, Alive: True)
+2025-12-03 16:00:47,664 - handwave_control - INFO - Stack trace:
+2025-12-03 16:00:47,664 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 16:00:47,664 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 16:00:47,665 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 16:00:47,665 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 49, in heartbeat
+    time.sleep(interval)
+2025-12-03 16:00:47,665 - handwave_control - INFO - 
+Thread: CameraWorker (ID: 20368, Daemon: True, Alive: True)
+2025-12-03 16:00:47,665 - handwave_control - INFO - Stack trace:
+2025-12-03 16:00:47,666 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 16:00:47,666 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 16:00:47,666 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 16:00:47,666 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 338, in _worker_loop
+    frame = self._get_camera_frame()
+2025-12-03 16:00:47,666 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 239, in _get_camera_frame
+    with self.camera_lock:
+2025-12-03 16:00:47,666 - handwave_control - INFO - 
+Thread: Thread-1 (_run_tray) (ID: 18904, Daemon: True, Alive: True)
+2025-12-03 16:00:47,666 - handwave_control - INFO - Stack trace:
+2025-12-03 16:00:47,822 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 16:00:47,822 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 16:00:47,822 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 16:00:47,822 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\tray.py", line 104, in _run_tray
+    self.icon.run()
+2025-12-03 16:00:47,822 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_base.py", line 212, in run
+    self._run()
+2025-12-03 16:00:47,822 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 128, in _run
+    self._mainloop()
+2025-12-03 16:00:47,822 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 147, in _mainloop
+    r = win32.GetMessage(lpmsg, None, 0, 0)
+2025-12-03 16:00:47,822 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+2025-12-03 16:00:47,822 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 215, in _on_notify
+    index = win32.TrackPopupMenuEx(
+2025-12-03 16:00:47,822 - handwave_control - INFO - 
+Thread: MainThread (ID: 14960, Daemon: False, Alive: True)
+2025-12-03 16:00:47,822 - handwave_control - INFO - Stack trace:
+2025-12-03 16:00:47,858 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 542, in <module>
+    main()
+2025-12-03 16:00:47,858 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 521, in main
+    app.overlay.run_overlay_mainloop(
+2025-12-03 16:00:47,858 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\overlay.py", line 125, in run_overlay_mainloop
+    key = cv2.waitKey(1) & 0xFF
+2025-12-03 16:00:47,858 - handwave_control - INFO - ============================================================
+2025-12-03 16:00:49,664 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 6, interval: 2.0s)
+2025-12-03 16:00:51,685 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 7, interval: 2.0s)
+2025-12-03 16:00:53,688 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 8, interval: 2.0s)
+2025-12-03 16:00:55,702 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 9, interval: 2.0s)
+2025-12-03 16:00:57,246 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:00:57,716 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 10, interval: 2.0s)
+2025-12-03 16:00:58,257 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:00:59,258 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:00:59,727 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 11, interval: 2.0s)
+2025-12-03 16:01:00,274 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:01:01,277 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:01:01,732 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 12, interval: 2.0s)
+2025-12-03 16:01:02,280 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:01:03,290 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:01:03,736 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 13, interval: 2.0s)
+2025-12-03 16:01:04,372 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:01:05,373 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:01:05,755 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 14, interval: 2.0s)
+2025-12-03 16:01:06,388 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:01:07,389 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:01:07,763 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 15, interval: 2.0s)
+2025-12-03 16:01:08,391 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:01:09,393 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:01:09,765 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 16, interval: 2.0s)
+2025-12-03 16:01:10,399 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:01:11,472 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:01:11,769 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 17, interval: 2.0s)
+2025-12-03 16:01:12,489 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:01:13,504 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:01:13,780 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 18, interval: 2.0s)
+2025-12-03 16:01:14,521 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:01:15,607 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:01:15,786 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 19, interval: 2.0s)
+2025-12-03 16:01:16,609 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:01:17,787 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 20, interval: 2.0s)
+2025-12-03 16:01:19,799 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 21, interval: 2.0s)
+2025-12-03 16:01:20,837 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:01:21,803 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 22, interval: 2.0s)
+2025-12-03 16:01:21,846 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:01:22,853 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:01:23,804 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 23, interval: 2.0s)
+2025-12-03 16:01:23,854 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:01:25,812 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 24, interval: 2.0s)
+2025-12-03 16:01:27,830 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 25, interval: 2.0s)
+2025-12-03 16:01:28,953 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:01:29,834 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 26, interval: 2.0s)
+2025-12-03 16:01:31,835 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 27, interval: 2.0s)
+2025-12-03 16:01:33,838 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 28, interval: 2.0s)
+2025-12-03 16:01:35,846 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 29, interval: 2.0s)
+2025-12-03 16:01:37,848 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 30, interval: 2.0s)
+2025-12-03 16:01:39,558 - handwave_control - INFO - Overlay closed, shutting down...
+2025-12-03 16:01:39,558 - handwave_control - INFO - Stopping HandWave Control...
+2025-12-03 16:01:39,849 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 31, interval: 2.0s)
+2025-12-03 16:01:40,015 - handwave_control - INFO - HandWave Control stopped
+2025-12-03 16:38:47,960 - handwave_control - INFO - ML model loaded
+2025-12-03 16:38:48,259 - handwave_control - INFO - HandWave Control initialized
+2025-12-03 16:38:48,259 - handwave_control - INFO - Starting HandWave Control...
+2025-12-03 16:38:48,621 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-12-03 16:38:48,621 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-12-03 16:38:48,621 - handwave_control - INFO - Worker thread started
+2025-12-03 16:38:48,621 - handwave_control - INFO - [HEARTBEAT] Started (interval: 2.0s)
+2025-12-03 16:38:50,640 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 1, interval: 2.0s)
+2025-12-03 16:38:52,655 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 2, interval: 2.0s)
+2025-12-03 16:38:54,670 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 3, interval: 2.0s)
+2025-12-03 16:38:56,681 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 4, interval: 2.0s)
+2025-12-03 16:38:58,633 - handwave_control - INFO - ============================================================
+2025-12-03 16:38:58,633 - handwave_control - INFO - THREAD STACK DUMP
+2025-12-03 16:38:58,634 - handwave_control - INFO - ============================================================
+2025-12-03 16:38:58,634 - handwave_control - INFO - 
+Thread: StackDumper (ID: 12020, Daemon: True, Alive: True)
+2025-12-03 16:38:58,634 - handwave_control - INFO - Stack trace:
+2025-12-03 16:38:58,662 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 16:38:58,662 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 16:38:58,662 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 16:38:58,663 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 429, in delayed_dump
+    dump_stacks(self.logger)
+2025-12-03 16:38:58,663 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 34, in dump_stacks
+    for line in traceback.format_stack(frame):
+2025-12-03 16:38:58,663 - handwave_control - INFO - 
+Thread: Heartbeat (ID: 11956, Daemon: True, Alive: True)
+2025-12-03 16:38:58,663 - handwave_control - INFO - Stack trace:
+2025-12-03 16:38:58,664 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 16:38:58,664 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 16:38:58,664 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 16:38:58,664 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 49, in heartbeat
+    time.sleep(interval)
+2025-12-03 16:38:58,664 - handwave_control - INFO - 
+Thread: CameraWorker (ID: 15848, Daemon: True, Alive: True)
+2025-12-03 16:38:58,664 - handwave_control - INFO - Stack trace:
+2025-12-03 16:38:58,664 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 16:38:58,664 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 16:38:58,664 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 16:38:58,664 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 338, in _worker_loop
+    frame = self._get_camera_frame()
+2025-12-03 16:38:58,664 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 240, in _get_camera_frame
+    ret, frame = self.camera.read()
+2025-12-03 16:38:58,664 - handwave_control - INFO - 
+Thread: Thread-1 (_run_tray) (ID: 18212, Daemon: True, Alive: True)
+2025-12-03 16:38:58,664 - handwave_control - INFO - Stack trace:
+2025-12-03 16:38:58,684 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 5, interval: 2.0s)
+2025-12-03 16:38:58,792 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 16:38:58,792 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 16:38:58,792 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 16:38:58,793 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\tray.py", line 104, in _run_tray
+    self.icon.run()
+2025-12-03 16:38:58,793 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_base.py", line 212, in run
+    self._run()
+2025-12-03 16:38:58,793 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 128, in _run
+    self._mainloop()
+2025-12-03 16:38:58,793 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 147, in _mainloop
+    r = win32.GetMessage(lpmsg, None, 0, 0)
+2025-12-03 16:38:58,793 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+2025-12-03 16:38:58,794 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+2025-12-03 16:38:58,794 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_base.py", line 330, in inner
+    self.update_menu()
+2025-12-03 16:38:58,794 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+2025-12-03 16:38:58,794 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\tray.py", line 115, in _toggle_detection
+    cb()
+2025-12-03 16:38:58,794 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 306, in _toggle_detection
+    self.tray.show_notification(
+2025-12-03 16:38:58,795 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\tray.py", line 164, in show_notification
+    self.icon.notify(message, title)
+2025-12-03 16:38:58,795 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_base.py", line 292, in notify
+    self._notify(message, title)
+2025-12-03 16:38:58,795 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 87, in _notify
+    self._message(
+2025-12-03 16:38:58,795 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 337, in _message
+    win32.Shell_NotifyIcon(code, win32.NOTIFYICONDATAW(
+2025-12-03 16:38:58,795 - handwave_control - INFO - 
+Thread: MainThread (ID: 10576, Daemon: False, Alive: True)
+2025-12-03 16:38:58,795 - handwave_control - INFO - Stack trace:
+2025-12-03 16:38:58,808 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 542, in <module>
+    main()
+2025-12-03 16:38:58,808 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 521, in main
+    app.overlay.run_overlay_mainloop(
+2025-12-03 16:38:58,808 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\overlay.py", line 150, in run_overlay_mainloop
+    time.sleep(0.01)
+2025-12-03 16:38:58,809 - handwave_control - INFO - ============================================================
+2025-12-03 16:39:00,702 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 6, interval: 2.0s)
+2025-12-03 16:39:02,712 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 7, interval: 2.0s)
+2025-12-03 16:39:03,295 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:39:04,306 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:39:04,720 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 8, interval: 2.0s)
+2025-12-03 16:39:05,321 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:39:06,546 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:39:06,728 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 9, interval: 2.0s)
+2025-12-03 16:39:07,662 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:39:08,665 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:39:08,730 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 10, interval: 2.0s)
+2025-12-03 16:39:09,678 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:39:10,744 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 11, interval: 2.0s)
+2025-12-03 16:39:12,752 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 12, interval: 2.0s)
+2025-12-03 16:39:14,522 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:39:14,757 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 13, interval: 2.0s)
+2025-12-03 16:39:16,759 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 14, interval: 2.0s)
+2025-12-03 16:39:18,760 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 15, interval: 2.0s)
+2025-12-03 16:39:19,560 - handwave_control - INFO - Quitting application...
+2025-12-03 16:39:19,560 - handwave_control - INFO - Stopping HandWave Control...
+2025-12-03 16:39:19,979 - handwave_control - INFO - Overlay closed, shutting down...
+2025-12-03 16:41:41,451 - handwave_control - INFO - ML model loaded
+2025-12-03 16:41:41,503 - handwave_control - INFO - HandWave Control initialized
+2025-12-03 16:41:41,504 - handwave_control - INFO - Starting HandWave Control...
+2025-12-03 16:41:41,878 - handwave_control - INFO - Camera initialized: 640x480@30fps
+2025-12-03 16:41:41,888 - handwave_control - INFO - Worker loop started (camera + OpenCV owned by this thread)
+2025-12-03 16:41:41,888 - handwave_control - INFO - Worker thread started
+2025-12-03 16:41:41,890 - handwave_control - INFO - [HEARTBEAT] Started (interval: 2.0s)
+2025-12-03 16:41:43,904 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 1, interval: 2.0s)
+2025-12-03 16:41:45,907 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 2, interval: 2.0s)
+2025-12-03 16:41:47,909 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 3, interval: 2.0s)
+2025-12-03 16:41:49,917 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 4, interval: 2.0s)
+2025-12-03 16:41:51,893 - handwave_control - INFO - ============================================================
+2025-12-03 16:41:51,893 - handwave_control - INFO - THREAD STACK DUMP
+2025-12-03 16:41:51,893 - handwave_control - INFO - ============================================================
+2025-12-03 16:41:51,893 - handwave_control - INFO - 
+Thread: StackDumper (ID: 6260, Daemon: True, Alive: True)
+2025-12-03 16:41:51,893 - handwave_control - INFO - Stack trace:
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 429, in delayed_dump
+    dump_stacks(self.logger)
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 34, in dump_stacks
+    for line in traceback.format_stack(frame):
+2025-12-03 16:41:51,894 - handwave_control - INFO - 
+Thread: Heartbeat (ID: 20276, Daemon: True, Alive: True)
+2025-12-03 16:41:51,894 - handwave_control - INFO - Stack trace:
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 49, in heartbeat
+    time.sleep(interval)
+2025-12-03 16:41:51,894 - handwave_control - INFO - 
+Thread: CameraWorker (ID: 20096, Daemon: True, Alive: True)
+2025-12-03 16:41:51,894 - handwave_control - INFO - Stack trace:
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 357, in _worker_loop
+    gesture, gesture_data = self.gesture_detector.process_frame(frame)
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 239, in _get_camera_frame
+    with self.camera_lock:
+2025-12-03 16:41:51,894 - handwave_control - INFO - 
+Thread: Thread-1 (_run_tray) (ID: 10996, Daemon: True, Alive: True)
+2025-12-03 16:41:51,894 - handwave_control - INFO - Stack trace:
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\python 3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\tray.py", line 104, in _run_tray
+    self.icon.run()
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_base.py", line 212, in run
+    self._run()
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 128, in _run
+    self._mainloop()
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\.venv\lib\site-packages\pystray\_win32.py", line 147, in _mainloop
+    r = win32.GetMessage(lpmsg, None, 0, 0)
+2025-12-03 16:41:51,894 - handwave_control - INFO - 
+Thread: MainThread (ID: 8664, Daemon: False, Alive: True)
+2025-12-03 16:41:51,894 - handwave_control - INFO - Stack trace:
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 542, in <module>
+    main()
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\main.py", line 521, in main
+    app.overlay.run_overlay_mainloop(
+2025-12-03 16:41:51,894 - handwave_control - INFO -     File "D:\DEV\Projects\Hand gesture controller\ui\overlay.py", line 125, in run_overlay_mainloop
+    key = cv2.waitKey(1) & 0xFF
+2025-12-03 16:41:51,894 - handwave_control - INFO - ============================================================
+2025-12-03 16:41:51,925 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 5, interval: 2.0s)
+2025-12-03 16:41:53,946 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 6, interval: 2.0s)
+2025-12-03 16:41:55,308 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:41:55,947 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 7, interval: 2.0s)
+2025-12-03 16:41:56,315 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:41:57,967 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 8, interval: 2.0s)
+2025-12-03 16:41:59,968 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 9, interval: 2.0s)
+2025-12-03 16:42:01,970 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 10, interval: 2.0s)
+2025-12-03 16:42:03,971 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 11, interval: 2.0s)
+2025-12-03 16:42:05,787 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:42:05,982 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 12, interval: 2.0s)
+2025-12-03 16:42:07,987 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 13, interval: 2.0s)
+2025-12-03 16:42:10,001 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 14, interval: 2.0s)
+2025-12-03 16:42:12,002 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 15, interval: 2.0s)
+2025-12-03 16:42:12,156 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:42:13,164 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:42:14,016 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 16, interval: 2.0s)
+2025-12-03 16:42:14,170 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:42:15,171 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:42:16,032 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 17, interval: 2.0s)
+2025-12-03 16:42:16,171 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:42:17,182 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:42:18,033 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 18, interval: 2.0s)
+2025-12-03 16:42:19,425 - handwave_control - INFO - Detected gesture: fist
+2025-12-03 16:42:20,036 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 19, interval: 2.0s)
+2025-12-03 16:42:22,049 - handwave_control - INFO - [HEARTBEAT] Main loop alive (count: 20, interval: 2.0s)
+2025-12-03 16:42:22,582 - handwave_control - INFO - Quitting application...
+2025-12-03 16:42:22,582 - handwave_control - INFO - Stopping HandWave Control...
+2025-12-03 16:42:22,952 - handwave_control - INFO - Overlay closed, shutting down...

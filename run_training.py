@@ -6,9 +6,22 @@ Quick model training runner script.
 
 import sys
 import os
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
+# Ensure project root is in Python path
+project_root = os.path.dirname(os.path.abspath(__file__))
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
 
 from tools.train_model import GestureTrainer
+
+def _find_csv_files(models_dir: str = "models") -> list:
+    """CURSOR-PATCH: Find all CSV files in models directory."""
+    csv_files = []
+    if os.path.exists(models_dir):
+        for f in os.listdir(models_dir):
+            if f.endswith('.csv'):
+                csv_files.append(os.path.join(models_dir, f))
+    return sorted(csv_files)
 
 def main():
     """Run model training with user-friendly interface."""
@@ -19,10 +32,33 @@ def main():
     print("for gesture recognition using your collected data.")
     print()
     
-    # Get input file
-    data_file = input("Enter input CSV file (default: landmarks_data.csv): ").strip()
-    if not data_file:
-        data_file = "landmarks_data.csv"
+    # CURSOR-PATCH: Auto-detect CSV files in models/
+    models_dir = "models"
+    csv_files = _find_csv_files(models_dir)
+    
+    data_file = None
+    if csv_files:
+        if len(csv_files) == 1:
+            # Auto-select if only one CSV exists
+            data_file = csv_files[0]
+            print(f"Auto-selected dataset: {data_file}")
+        else:
+            # Present choices
+            print("Found multiple CSV files in models/:")
+            for i, f in enumerate(csv_files, 1):
+                print(f"  {i}. {f}")
+            choice = input(f"\nSelect file (1-{len(csv_files)}, default: 1): ").strip()
+            try:
+                idx = int(choice) - 1 if choice else 0
+                data_file = csv_files[idx]
+            except (ValueError, IndexError):
+                data_file = csv_files[0]
+                print(f"Invalid choice, using: {data_file}")
+    else:
+        # Fallback to user input
+        data_file = input("Enter input CSV file (default: landmarks_data.csv): ").strip()
+        if not data_file:
+            data_file = "landmarks_data.csv"
     
     # Check if file exists
     if not os.path.exists(data_file):
@@ -30,24 +66,19 @@ def main():
         print("Please run data collection first using: python run_data_collection.py")
         return
     
-    # Get model directory
-    model_dir = input("Enter model directory (default: models): ").strip()
-    if not model_dir:
-        model_dir = "models"
-    
     print(f"\nTraining model from: {data_file}")
-    print(f"Model directory: {model_dir}")
+    print(f"Model directory: {models_dir}")
     print()
     print("This may take a few minutes...")
     print()
     
     # Run training
-    trainer = GestureTrainer(data_file, model_dir)
+    trainer = GestureTrainer(data_file, models_dir)
     trainer.train()
     
     print(f"\nModel training completed!")
-    print(f"Model saved to: {model_dir}/gesture_model.joblib")
-    print("Training report saved to: {model_dir}/training_report.txt")
+    print(f"Model saved to: {models_dir}/gesture_model.joblib")
+    print("Training report saved to: {models_dir}/training_report.txt")
     print()
     print("To use the trained model:")
     print("1. Set 'use_ml: true' in config.yaml")

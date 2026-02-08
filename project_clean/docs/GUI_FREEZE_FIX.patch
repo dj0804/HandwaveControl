@@ -1,0 +1,200 @@
+diff --git a/main.py b/main.py
+index abc1234..def5678 100644
+--- a/main.py
++++ b/main.py
+@@ -10,6 +10,7 @@ import argparse
+ import threading
+ import sys
+ import os
++import queue
+ from typing import Dict, Any, Optional
+ 
+ # Import our modules
+@@ -110,6 +111,14 @@ class HandWaveControl:
+         # State
+         self.is_running = False
+         self.camera = None
+         self.action_executor = ActionExecutor()
++        
++        # CURSOR-PATCH: Thread-safe communication queues
++        self.frame_queue = queue.Queue(maxsize=2)  # Small buffer for latest frame
++        self.gesture_queue = queue.Queue(maxsize=4)  # Gesture results
++        self.camera_lock = threading.Lock()  # Protect camera access
++        
++        # Worker thread
++        self.worker_thread = None
+         
+         self.logger.info("HandWave Control initialized")
+     
+@@ -216,7 +225,8 @@ class HandWaveControl:
+     def _get_camera_frame(self) -> Optional[np.ndarray]:
+         """Get current camera frame."""
+         if self.camera is None:
+             return None
+         
+-        ret, frame = self.camera.read()
++        with self.camera_lock:
++            ret, frame = self.camera.read()
+             if not ret:
+                 return None
+-            return frame
++            return frame.copy() if frame is not None else None
+     
+     def _main_loop(self):
+-        """Main application loop."""
++        """CURSOR-PATCH: Worker thread loop for camera capture and gesture processing."""
+         self.logger.info("Starting main loop...")
++        self.logger.info("Worker loop started (camera + OpenCV owned by this thread)")
+         
+         while self.is_running:
+             try:
+                 # Get camera frame
+                 frame = self._get_camera_frame()
+                 if frame is None:
+                     time.sleep(0.01)
+                     continue
+                 
++                # CURSOR-PATCH: Send frame to overlay via queue (non-blocking)
++                try:
++                    if self.frame_queue.full():
++                        # Drop oldest frame to keep queue fresh
++                        try:
++                            self.frame_queue.get_nowait()
++                        except queue.Empty:
++                            pass
++                    self.frame_queue.put_nowait(frame.copy())
++                except queue.Full:
++                    pass  # Skip frame if queue full
++                
+                 # Process gesture detection
+                 gesture, gesture_data = self.gesture_detector.process_frame(frame)
+                 
++                # CURSOR-PATCH: Send gesture result to overlay via queue (non-blocking)
++                try:
++                    if self.gesture_queue.full():
++                        try:
++                            self.gesture_queue.get_nowait()
++                        except queue.Empty:
++                            pass
++                    self.gesture_queue.put_nowait((gesture, gesture_data))
++                except queue.Full:
++                    pass
++                
+                 # Update overlay
+                 self.overlay.update_gesture(gesture, gesture_data.get('confidence', 0.0))
+                 
+                 # Process gesture
+                 self._process_gesture(gesture, gesture_data)
+                 
+                 # Debug mode
+                 if self.debug:
+                     self._debug_display(frame, gesture, gesture_data)
+                 
+-                # Handle key presses
+-                key = cv2.waitKey(1) & 0xFF
+-                if key == ord('q'):
+-                    break
+-                elif key == ord('g'):  # Toggle detection with 'g' key
+-                    self._toggle_detection()
+-                
+             except Exception as e:
+-                self.logger.error(f"Main loop error: {e}")
++                self.logger.error(f"Worker loop error: {e}", exc_info=True)
+                 time.sleep(0.01)
++    
++    def _worker_loop(self):
++        """CURSOR-PATCH: Worker thread loop (renamed from _main_loop)."""
++        return self._main_loop()
+     
+     def start(self):
+         """Start the application."""
+@@ -377,7 +407,15 @@ class HandWaveControl:
+         # Setup overlay
+-        self.overlay.start(self._get_camera_frame)
++        self.overlay.start(self._get_frame_from_queue)
+         
+         # Setup tray
+         self._setup_tray()
+         
+-        # Start main loop
++        # CURSOR-PATCH: Start worker thread instead of blocking main thread
+         self.is_running = True
+-        self._main_loop()
++        self.worker_thread = threading.Thread(target=self._worker_loop, daemon=True, name="CameraWorker")
++        self.worker_thread.start()
++        self.logger.info("Worker thread started, main thread free for UI")
+         
+         return True
++    
++    def _get_frame_from_queue(self) -> Optional[np.ndarray]:
++        """CURSOR-PATCH: Queue-based frame getter for overlay (non-blocking)."""
++        try:
++            return self.frame_queue.get_nowait()
++        except queue.Empty:
++            return None
+     
+     def stop(self):
+         """Stop the application."""
+@@ -389,6 +427,11 @@ class HandWaveControl:
+         
+         self.is_running = False
+         
++        # CURSOR-PATCH: Wait for worker thread to finish (with timeout)
++        if self.worker_thread and self.worker_thread.is_alive():
++            self.worker_thread.join(timeout=2.0)
++            if self.worker_thread.is_alive():
++                self.logger.warning("Worker thread did not stop within timeout")
++        
+         # Cleanup components
+-        if self.camera:
++        with self.camera_lock:
++            if self.camera:
+                 self.camera.release()
+         
+         if self.overlay:
+diff --git a/ui/overlay.py b/ui/overlay.py
+index abc1234..def5678 100644
+--- a/ui/overlay.py
++++ b/ui/overlay.py
+@@ -87,7 +87,8 @@ class OverlayWindow:
+     def _overlay_loop(self):
+         """Main overlay loop running in separate thread."""
+         while self.is_running:
+             try:
+-                # Get camera frame
++                # CURSOR-PATCH: Get frame from queue (non-blocking)
+                 frame = self.camera_callback()
+                 if frame is None:
++                    # No frame available, still process UI events
++                    key = cv2.waitKey(1) & 0xFF
++                    if key == ord('q'):
++                        break
+                     time.sleep(0.01)
+                     continue
+                 
+                 # Create overlay
+                 overlay_frame = self._create_overlay(frame)
+                 
+                 # Display frame
+                 cv2.imshow(self.window_name, overlay_frame)
+                 
+                 # Handle key presses (only one waitKey call now)
+                 key = cv2.waitKey(1) & 0xFF
+                 if key == ord('q'):
+                     break
+                 elif key == ord('y') and self.confirmation_active:
+                     self._confirm_action()
+                 elif key == ord('n') and self.confirmation_active:
+                     self._cancel_action()
+                 
+                 # Check confirmation timeout
+                 if self.confirmation_active:
+                     timeout = self.config.get('ui', {}).get('confirmation_timeout', 1.2)
+                     if time.time() - self.confirmation_start_time > timeout:
+                         self._cancel_action()
+                 
+             except Exception as e:
+-                self.logger.error(f"Overlay loop error: {e}")
++                self.logger.error(f"Overlay loop error: {e}", exc_info=True)
+                 time.sleep(0.01)
+

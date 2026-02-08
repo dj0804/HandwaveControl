@@ -1,0 +1,10 @@
+﻿Testing threading structure...
+
+[OK] Worker thread is daemon
+[OK] Tray thread is daemon
+[OK] Overlay thread is daemon
+[OK] No blocking queue.get()
+[OK] Join has timeout
+[OK] Debug helpers exist
+
+[OK] Threading structure is correct

@@ -1,0 +1,125 @@
+﻿python : 2025-12-03 01:40:22,277 - gesture_detector - INFO - GestureDetector 
+initialized
+At line:1 char:75
++ ... .venv\Scripts\Activate.ps1; python -u main.py --headless 2>&1 | Selec ...
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2025-12-03 01:4...tor initialized 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written 
+to STDERR
+W0000 00:00:1764706223.143855   14468 inference_feedback_manager.cc:114] 
+Feedback manager requires a model with a single signature inference. Disabling 
+support for feedback tensors.
+W0000 00:00:1764706223.277577   14468 inference_feedback_manager.cc:114] 
+Feedback manager requires a model with a single signature inference. Disabling 
+support for feedback tensors.
+2025-12-03 01:40:23,484 - handwave_control - INFO - HandWave Control 
+initialized
+2025-12-03 01:40:23,484 - handwave_control - INFO - Starting HandWave 
+Control...
+2025-12-03 01:40:24,408 - handwave_control - INFO - Camera initialized: 
+640x480@30fps
+2025-12-03 01:40:24,408 - handwave_control - INFO - Worker loop started 
+(camera + OpenCV owned by this thread)
+2025-12-03 01:40:24,408 - handwave_control - INFO - Worker thread started
+2025-12-03 01:40:24,425 - handwave_control - INFO - [HEARTBEAT] Started 
+(interval: 2.0s)
+Running in headless mode for 20 seconds...
+2025-12-03 01:40:26,431 - handwave_control - INFO - [HEARTBEAT] Main loop 
+alive (count: 1, interval: 2.0s)
+2025-12-03 01:40:28,443 - handwave_control - INFO - [HEARTBEAT] Main loop 
+alive (count: 2, interval: 2.0s)
+2025-12-03 01:40:30,457 - handwave_control - INFO - [HEARTBEAT] Main loop 
+alive (count: 3, interval: 2.0s)
+2025-12-03 01:40:32,473 - handwave_control - INFO - [HEARTBEAT] Main loop 
+alive (count: 4, interval: 2.0s)
+2025-12-03 01:40:34,428 - handwave_control - INFO - 
+============================================================
+2025-12-03 01:40:34,428 - handwave_control - INFO - THREAD STACK DUMP
+2025-12-03 01:40:34,428 - handwave_control - INFO - 
+============================================================
+2025-12-03 01:40:34,428 - handwave_control - INFO - 
+Thread: StackDumper (ID: 1536, Daemon: True, Alive: True)
+2025-12-03 01:40:34,428 - handwave_control - INFO - Stack trace:
+2025-12-03 01:40:34,444 - handwave_control - INFO -     File "D:\DEV\python 
+3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:40:34,444 - handwave_control - INFO -     File "D:\DEV\python 
+3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:40:34,444 - handwave_control - INFO -     File "D:\DEV\python 
+3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:40:34,444 - handwave_control - INFO -     File 
+"D:\DEV\Projects\Hand gesture controller\main.py", line 429, in delayed_dump
+    dump_stacks(self.logger)
+2025-12-03 01:40:34,444 - handwave_control - INFO -     File 
+"D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 34, in 
+dump_stacks
+    for line in traceback.format_stack(frame):
+2025-12-03 01:40:34,444 - handwave_control - INFO - 
+Thread: Heartbeat (ID: 10292, Daemon: True, Alive: True)
+2025-12-03 01:40:34,444 - handwave_control - INFO - Stack trace:
+2025-12-03 01:40:34,444 - handwave_control - INFO -     File "D:\DEV\python 
+3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:40:34,444 - handwave_control - INFO -     File "D:\DEV\python 
+3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:40:34,444 - handwave_control - INFO -     File "D:\DEV\python 
+3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:40:34,444 - handwave_control - INFO -     File 
+"D:\DEV\Projects\Hand gesture controller\utils\debug_helpers.py", line 49, in 
+heartbeat
+    time.sleep(interval)
+2025-12-03 01:40:34,444 - handwave_control - INFO - 
+Thread: CameraWorker (ID: 10952, Daemon: True, Alive: True)
+2025-12-03 01:40:34,444 - handwave_control - INFO - Stack trace:
+2025-12-03 01:40:34,446 - handwave_control - INFO -     File "D:\DEV\python 
+3.10\lib\threading.py", line 973, in _bootstrap
+    self._bootstrap_inner()
+2025-12-03 01:40:34,446 - handwave_control - INFO -     File "D:\DEV\python 
+3.10\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+2025-12-03 01:40:34,446 - handwave_control - INFO -     File "D:\DEV\python 
+3.10\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+2025-12-03 01:40:34,446 - handwave_control - INFO -     File 
+"D:\DEV\Projects\Hand gesture controller\main.py", line 338, in _worker_loop
+    frame = self._get_camera_frame()
+2025-12-03 01:40:34,446 - handwave_control - INFO -     File 
+"D:\DEV\Projects\Hand gesture controller\main.py", line 240, in 
+_get_camera_frame
+    ret, frame = self.camera.read()
+2025-12-03 01:40:34,446 - handwave_control - INFO - 
+Thread: MainThread (ID: 8972, Daemon: False, Alive: True)
+2025-12-03 01:40:34,446 - handwave_control - INFO - Stack trace:
+2025-12-03 01:40:34,446 - handwave_control - INFO -     File 
+"D:\DEV\Projects\Hand gesture controller\main.py", line 542, in <module>
+    main()
+2025-12-03 01:40:34,446 - handwave_control - INFO -     File 
+"D:\DEV\Projects\Hand gesture controller\main.py", line 513, in main
+    time.sleep(20)
+2025-12-03 01:40:34,446 - handwave_control - INFO - 
+============================================================
+2025-12-03 01:40:34,475 - handwave_control - INFO - [HEARTBEAT] Main loop 
+alive (count: 5, interval: 2.0s)
+2025-12-03 01:40:36,489 - handwave_control - INFO - [HEARTBEAT] Main loop 
+alive (count: 6, interval: 2.0s)
+2025-12-03 01:40:38,503 - handwave_control - INFO - [HEARTBEAT] Main loop 
+alive (count: 7, interval: 2.0s)
+2025-12-03 01:40:40,505 - handwave_control - INFO - [HEARTBEAT] Main loop 
+alive (count: 8, interval: 2.0s)
+2025-12-03 01:40:42,519 - handwave_control - INFO - [HEARTBEAT] Main loop 
+alive (count: 9, interval: 2.0s)
+Headless test completed
+2025-12-03 01:40:44,425 - handwave_control - INFO - Stopping HandWave 
+Control...
+2025-12-03 01:40:44,529 - handwave_control - INFO - [HEARTBEAT] Main loop 
+alive (count: 10, interval: 2.0s)
+2025-12-03 01:40:44,887 - gesture_detector - INFO - GestureDetector cleaned up
+2025-12-03 01:40:44,946 - handwave_control - INFO - HandWave Control stopped

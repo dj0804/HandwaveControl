@@ -39,6 +39,27 @@ python main.py
 4. **Wave your hand** to toggle detection on/off
 5. **Try the gestures** to control your system!
 
+### Command-Line Options
+
+```bash
+# Run with UI (default)
+python main.py
+
+# Run headless (no overlay, no tray) - for testing
+python main.py --no-ui
+
+# Run headless for 20 seconds then exit - for smoke tests
+python main.py --headless
+
+# Run with debug output
+python main.py --debug
+
+# Use custom config file
+python main.py --config my_config.yaml
+```
+
+**Note:** The overlay window (OpenCV GUI) runs on the main thread on Windows to prevent UI freezing. This is required for proper GUI event processing on Windows.
+
 ### 3. Calibration (Recommended)
 
 For best results, run calibration to tune thresholds for your camera and distance:
@@ -109,17 +130,25 @@ Right-click the system tray icon for:
 Train a custom model for improved accuracy:
 
 ```bash
-# 1. Collect training data
+# 1. Collect training data (optional - if you have dataset.csv in models/, skip this)
 python tools/collect_landmarks.py --duration 300
 
-# 2. Train the model
-python tools/train_model.py --data landmarks_data.csv
+# 2. Train the model (auto-detects CSV files in models/)
+python run_training.py
+# Or directly:
+python tools/train_model.py --data models/dataset.csv
 
-# 3. Enable ML mode in config.yaml
+# 3. Enable ML mode in config.yaml (model auto-detects newest if path not found)
 ml:
   use_ml: true
-  model_path: "models/gesture_model.joblib"
+  model_path: "models/gesture_model.joblib"  # Optional - auto-detects newest if missing
 ```
+
+**Auto-Detection Features:**
+- Training automatically finds CSV files in `models/` directory
+- If multiple CSVs exist, you'll be prompted to choose
+- Model loader automatically uses the newest `.joblib` file if configured path doesn't exist
+- Models are saved with timestamps: `gesture_model_YYYYMMDD_HHMM.joblib`
 
 ### Data Collection
 
@@ -149,6 +178,26 @@ The calibration process will:
 1. Analyze your hand movements
 2. Calculate optimal thresholds
 3. Update `config.yaml` with recommended values
+
+## UI Threading Architecture
+
+**Important for Windows Users:** The overlay window (OpenCV GUI) must run on the main thread to prevent UI freezing. This is a Windows-specific requirement for proper GUI event processing.
+
+### Threading Model
+
+- **Main Thread:** Runs the overlay mainloop (`cv2.imshow`, `cv2.waitKey`) - required for Windows GUI responsiveness
+- **Worker Thread:** Handles camera capture and gesture processing, pushes frames/gestures to queues
+- **Tray Thread:** Runs system tray in background (daemon thread, safe)
+- **Communication:** Worker threads use `queue.Queue` to send data to the main thread overlay
+
+### Why This Matters
+
+On Windows, OpenCV GUI operations (`cv2.imshow()`, `cv2.waitKey()`) must run on the main thread. Running them in a background thread can cause:
+- Intermittent UI freezes
+- Window "Not Responding" errors
+- Delayed event processing
+
+The refactored code ensures all GUI operations happen on the main thread while keeping camera/inference work in background threads.
 
 ## Troubleshooting
 

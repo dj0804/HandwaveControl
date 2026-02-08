@@ -1,0 +1,47 @@
+HandWave Control - Model Training Report
+==================================================
+
+Model Performance:
+--------------------
+random_forest:
+  Accuracy: 0.9872
+  CV Score: 0.9213 (+/- 0.0468)
+
+svm:
+  Accuracy: 0.9436
+  CV Score: 0.8691 (+/- 0.0589)
+
+Best Model: random_forest
+Final Accuracy: 0.9872
+
+Classification Report:
+--------------------
+                        precision    recall  f1-score   support
+
+                  fist       1.00      1.00      1.00       110
+                  none       0.98      1.00      0.99        48
+             open_hand       1.00      1.00      1.00       135
+            swipe_down       0.97      0.97      0.97        95
+            swipe_left       0.98      0.99      0.98        83
+           swipe_right       0.99      1.00      0.99        78
+              swipe_up       0.98      0.97      0.97        99
+ two_finger_swipe_left       0.99      0.97      0.98       101
+two_finger_swipe_right       0.98      0.98      0.98        99
+                  wave       1.00      1.00      1.00        92
+
+              accuracy                           0.99       940
+             macro avg       0.99      0.99      0.99       940
+          weighted avg       0.99      0.99      0.99       940
+
+Confusion Matrix:
+--------------------
+[[110   0   0   0   0   0   0   0   0   0]
+ [  0  48   0   0   0   0   0   0   0   0]
+ [  0   0 135   0   0   0   0   0   0   0]
+ [  0   1   0  92   0   0   2   0   0   0]
+ [  0   0   0   0  82   0   0   1   0   0]
+ [  0   0   0   0   0  78   0   0   0   0]
+ [  0   0   0   3   0   0  96   0   0   0]
+ [  0   0   0   0   0   1   0  98   2   0]
+ [  0   0   0   0   2   0   0   0  97   0]
+ [  0   0   0   0   0   0   0   0   0  92]]

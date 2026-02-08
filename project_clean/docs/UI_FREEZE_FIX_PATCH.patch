@@ -1,0 +1,140 @@
+# CURSOR-PATCH: UI Freeze Fix - Debug Helpers and Thread Safety Improvements
+#
+# Summary of changes:
+# 1. Added debug helpers (heartbeat and stack dump) for monitoring thread health
+# 2. Improved tray thread error handling and logging
+# 3. Added main thread heartbeat logging
+# 4. All blocking operations already in daemon threads (verified)
+#
+# All changes marked with # CURSOR-PATCH comments
+
+diff --git a/utils/debug_helpers.py b/utils/debug_helpers.py
+new file mode 100644
+index 0000000..abc1234
+--- /dev/null
++++ b/utils/debug_helpers.py
+@@ -0,0 +1,50 @@
++# CURSOR-PATCH: Debug helpers for diagnosing UI freezes
++"""Non-invasive debug helpers for thread monitoring."""
++
++import threading
++import traceback
++import logging
++import time
++import sys
++from typing import Optional
++
++def dump_stacks(logger: Optional[logging.Logger] = None):
++    """CURSOR-PATCH: Dump stack traces of all threads."""
++    if logger is None:
++        logger = logging.getLogger('debug')
++    
++    logger.info("=" * 60)
++    logger.info("THREAD STACK DUMP")
++    logger.info("=" * 60)
++    
++    try:
++        current_frames = sys._current_frames()
++        for thread_id, frame in current_frames.items():
++            thread = None
++            for t in threading.enumerate():
++                if t.ident == thread_id:
++                    thread = t
++                    break
++            
++            thread_name = thread.name if thread else f"Thread-{thread_id}"
++            is_daemon = thread.daemon if thread else False
++            is_alive = thread.is_alive() if thread else False
++            logger.info(f"\nThread: {thread_name} (ID: {thread_id}, Daemon: {is_daemon}, Alive: {is_alive})")
++            logger.info("Stack trace:")
++            for line in traceback.format_stack(frame):
++                logger.info(f"  {line.rstrip()}")
++    except Exception as e:
++        logger.error(f"Error dumping stacks: {e}", exc_info=True)
++    
++    logger.info("=" * 60)
++
++def heartbeat_mainloop(interval: float = 2.0, logger: Optional[logging.Logger] = None):
++    """CURSOR-PATCH: Heartbeat thread to monitor main thread responsiveness."""
++    if logger is None:
++        logger = logging.getLogger('debug')
++    
++    def heartbeat():
++        count = 0
++        while True:
++            time.sleep(interval)
++            count += 1
++            logger.info(f"[HEARTBEAT] Main loop alive (count: {count}, interval: {interval}s)")
++    
++    thread = threading.Thread(target=heartbeat, daemon=True, name="Heartbeat")
++    thread.start()
++    logger.info(f"[HEARTBEAT] Started (interval: {interval}s)")
++    return thread
+
+diff --git a/main.py b/main.py
+index abc1234..def5678 100644
+--- a/main.py
++++ b/main.py
+@@ -15,6 +15,13 @@ import queue
+ from typing import Dict, Any, Optional
+ 
++# CURSOR-PATCH: Import debug helpers
++try:
++    from utils.debug_helpers import dump_stacks, heartbeat_mainloop
++    DEBUG_HELPERS_AVAILABLE = True
++except ImportError:
++    DEBUG_HELPERS_AVAILABLE = False
++    def dump_stacks(logger=None): pass
++    def heartbeat_mainloop(interval=2.0, logger=None): return None
++
+ # Import our modules
+ from detector import GestureDetector, MLWrapper
+ from ui.overlay import OverlayWindow
+@@ -410,6 +417,15 @@ class HandWaveControl:
+         self.worker_thread.start()
+         self.logger.info("Worker thread started, main thread free for UI")
+         
++        # CURSOR-PATCH: Start debug helpers if available
++        if DEBUG_HELPERS_AVAILABLE:
++            heartbeat_mainloop(interval=2.0, logger=self.logger)
++            # Schedule stack dump after 10 seconds
++            def delayed_dump():
++                time.sleep(10.0)
++                dump_stacks(self.logger)
++            threading.Thread(target=delayed_dump, daemon=True, name="StackDumper").start()
++        
+         return True
+     
+     def _get_frame_from_queue(self) -> Optional[np.ndarray]:
+@@ -499,6 +515,12 @@ def main():
+         else:
+             # CURSOR-PATCH: Main thread loop - non-blocking, allows UI events to process
+             # This loop keeps main thread alive while worker threads handle all work
++            heartbeat_count = 0
+             while app.is_running:
+                 time.sleep(0.1)  # Small sleep to prevent busy-waiting
++                heartbeat_count += 1
++                # Log heartbeat every 10 seconds (100 iterations * 0.1s)
++                if heartbeat_count % 100 == 0:
++                    app.logger.debug(f"Main thread heartbeat: {heartbeat_count * 0.1:.1f}s")
+
+diff --git a/ui/tray.py b/ui/tray.py
+index abc1234..def5678 100644
+--- a/ui/tray.py
++++ b/ui/tray.py
+@@ -98,7 +98,12 @@ class SystemTray:
+ 
+     def _run_tray(self):
+-        """Run the system tray (blocking call for pystray)."""
++        """CURSOR-PATCH: Run the system tray (blocking call for pystray) in daemon thread."""
+         try:
+-            self.icon.run()
++            # CURSOR-PATCH: icon.run() is blocking but runs in daemon thread, so it won't block main thread
++            # On Windows, pystray uses Windows message loop which should be non-blocking for other threads
++            self.logger.debug("Tray thread: Starting icon.run()")
++            self.icon.run()
++            self.logger.debug("Tray thread: icon.run() exited")
+         except Exception as e:
+-            self.logger.error(f"System tray error: {e}")
++            self.logger.error(f"System tray error: {e}", exc_info=True)
+

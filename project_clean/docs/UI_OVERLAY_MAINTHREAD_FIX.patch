@@ -1,0 +1,364 @@
+diff --git a/main.py b/main.py
+index 0000000..1111111 100644
+--- a/main.py
++++ b/main.py
+@@ -410,10 +410,9 @@ class HandWaveControl:
+         if not self._setup_camera():
+             self.logger.error("Failed to setup camera")
+             return False
+         
+-        # CURSOR-PATCH: Setup overlay with queue-based frame source (if not disabled)
+-        if self.overlay:
+-            self.overlay.start(self._get_frame_from_queue)
+-        
+-        # Setup tray (if not disabled)
++        # CURSOR-PATCH: Setup tray first (runs in background thread, safe)
+         if not hasattr(self, '_tray_disabled'):
+             self._setup_tray()
+         
++        # CURSOR-PATCH: Start worker thread first (before overlay mainloop)
+         self.is_running = True
+         self.worker_thread = threading.Thread(target=self._worker_loop, daemon=True, name="CameraWorker")
+         self.worker_thread.start()
+-        self.logger.info("Worker thread started, main thread free for UI")
++        self.logger.info("Worker thread started")
+         
+         # CURSOR-PATCH: Start debug helpers if available
+         if DEBUG_HELPERS_AVAILABLE:
+@@ -425,6 +424,9 @@ class HandWaveControl:
+             threading.Thread(target=delayed_dump, daemon=True, name="StackDumper").start()
+         
++        # CURSOR-PATCH: Overlay will be started via run_overlay_mainloop() on main thread
++        # Do not start overlay in a thread here
++        
+         return True
+     
+     def _get_frame_from_queue(self) -> Optional[np.ndarray]:
+@@ -358,6 +360,7 @@ class HandWaveControl:
+                 # CURSOR-PATCH: Send gesture result to overlay via queue (non-blocking)
+                 try:
+                     if self.gesture_queue.full():
++                        self.logger.debug("Dropped oldest gesture from queue")
+                         try:
+                             self.gesture_queue.get_nowait()
+                         except queue.Empty:
+@@ -365,10 +368,8 @@ class HandWaveControl:
+                     self.gesture_queue.put_nowait((gesture, gesture_data))
+                 except queue.Full:
+-                    pass
++                    self.logger.debug("Gesture queue full, dropping gesture")
+                 
+-                # Update overlay state (thread-safe)
+-                self.overlay.update_gesture(gesture, gesture_data.get('confidence', 0.0))
++                # CURSOR-PATCH: Update overlay state via queue (overlay polls queue on main thread)
++                # Do not call overlay methods directly from worker thread
+                 
+                 # Process gesture actions
+                 self._process_gesture(gesture, gesture_data)
+@@ -343,6 +345,7 @@ class HandWaveControl:
+                 try:
+                     if self.frame_queue.full():
+                         # Drop oldest frame to keep queue fresh
++                        self.logger.debug("Dropped oldest frame from queue")
+                         try:
+                             self.frame_queue.get_nowait()
+                         except queue.Empty:
+@@ -350,7 +353,7 @@ class HandWaveControl:
+                     self.frame_queue.put_nowait(frame.copy())
+                 except queue.Full:
+-                    pass  # Skip frame if queue full
++                    self.logger.debug("Frame queue full, dropping frame")
+                 
+                 # Process gesture detection
+                 gesture, gesture_data = self.gesture_detector.process_frame(frame)
+@@ -481,7 +484,8 @@ def main():
+     parser.add_argument('--debug', action='store_true', help='Enable debug mode')
+     parser.add_argument('--config', type=str, default='config.yaml', help='Config file path')
+     parser.add_argument('--no-ui', action='store_true', help='CURSOR-PATCH: Run headless (no overlay, no tray)')
++    parser.add_argument('--headless', action='store_true', help='CURSOR-PATCH: Run headless for 20s then exit (for smoke tests)')
+     
+     args = parser.parse_args()
+     
+@@ -490,7 +494,7 @@ def main():
+     app = HandWaveControl(args.config, args.debug)
+     
+-        # CURSOR-PATCH: Disable UI components if --no-ui flag
+-        if args.no_ui:
++    # CURSOR-PATCH: Disable UI components if --no-ui or --headless flag
++    if args.no_ui or args.headless:
+         app.overlay = None  # Disable overlay
+         app.tray = None  # Disable tray
+         app._tray_disabled = True  # Mark tray as disabled
+@@ -500,24 +504,25 @@ def main():
+         if not app.start():
+             return
+         
+-        # CURSOR-PATCH: Main thread now free - keep alive for UI events
+-        # System tray runs in its own thread, overlay in its own thread
+-        # Worker thread handles camera and processing
+-        # Main thread just needs to stay alive
+-        if args.no_ui:
++        # CURSOR-PATCH: Main thread now runs overlay mainloop (required for Windows GUI)
++        if args.no_ui or args.headless:
+             # Headless mode - run for limited time then exit
+             import signal
+             def signal_handler(sig, frame):
+                 print("\nShutting down...")
+                 app.stop()
+                 sys.exit(0)
+             signal.signal(signal.SIGINT, signal_handler)
+             
+             # Run for 20 seconds in headless mode
+             print("Running in headless mode for 20 seconds...")
+             time.sleep(20)
+             print("Headless test completed")
+             app.stop()
+         else:
+-            # CURSOR-PATCH: Main thread loop - non-blocking, allows UI events to process
+-            # This loop keeps main thread alive while worker threads handle all work
+-            heartbeat_count = 0
+-            while app.is_running:
+-                time.sleep(0.1)  # Small sleep to prevent busy-waiting
+-                heartbeat_count += 1
+-                # Log heartbeat every 10 seconds (100 iterations * 0.1s)
+-                if heartbeat_count % 100 == 0:
+-                    app.logger.debug(f"Main thread heartbeat: {heartbeat_count * 0.1:.1f}s")
++            # CURSOR-PATCH: Run overlay mainloop on main thread (blocks until overlay closes)
++            if app.overlay:
++                stop_event = threading.Event()
++                try:
++                    app.overlay.run_overlay_mainloop(
++                        app.frame_queue,
++                        app.gesture_queue,
++                        stop_event
++                    )
++                except KeyboardInterrupt:
++                    app.logger.info("Overlay interrupted by user")
++                finally:
++                    stop_event.set()
++                    app.logger.info("Overlay closed, shutting down...")
++            else:
++                # No overlay - just keep main thread alive
++                while app.is_running:
++                    time.sleep(0.1)
+             
+     except KeyboardInterrupt:
+         print("\nShutting down...")
+     finally:
+         app.stop()
+
+diff --git a/ui/overlay.py b/ui/overlay.py
+index 0000000..2222222 100644
+--- a/ui/overlay.py
++++ b/ui/overlay.py
+@@ -9,6 +9,7 @@ import threading
+ import time
+ import logging
++import queue
+ from typing import Optional, Dict, Any, Callable
+ import mediapipe as mp
+ 
+@@ -54,25 +55,115 @@ class OverlayWindow:
+         self.logger.info("OverlayWindow initialized")
+     
+     def start(self, camera_callback: Callable[[], np.ndarray]):
+         """
+-        Start the overlay window in a separate thread.
++        CURSOR-PATCH: DEPRECATED - Use run_overlay_mainloop() instead.
++        Kept for backward compatibility but should not be used.
+         
+         Args:
+             camera_callback: Function that returns the current camera frame
+         """
+-        if self.is_running:
+-            return
+-        
+-        self.camera_callback = camera_callback
+-        self.is_running = True
+-        
+-        # Create overlay window
+-        cv2.namedWindow(self.window_name, cv2.WINDOW_NORMAL)
+-        cv2.resizeWindow(self.window_name, self.width, self.height)
+-        
+-        # Start overlay thread
+-        self.overlay_thread = threading.Thread(target=self._overlay_loop, daemon=True)
+-        self.overlay_thread.start()
+-        
+-        self.logger.info("Overlay window started")
++        self.logger.warning("OverlayWindow.start() is deprecated. Use run_overlay_mainloop() on main thread instead.")
++        # This method is kept for compatibility but will not start overlay in thread
++        self.camera_callback = camera_callback
++    
++    def run_overlay_mainloop(self, frame_queue: queue.Queue, gesture_queue: queue.Queue, stop_event: threading.Event):
++        """
++        CURSOR-PATCH: Run overlay mainloop on main thread (required for Windows GUI).
++        
++        This function MUST be called from the main thread. It handles all OpenCV GUI operations
++        (cv2.imshow, cv2.waitKey) which must run on the main thread on Windows.
++        
++        Args:
++            frame_queue: Queue containing camera frames (worker thread pushes frames here)
++            gesture_queue: Queue containing gesture results (worker thread pushes gestures here)
++            stop_event: Event to signal shutdown (set this to stop the overlay)
++        """
++        self.logger.info("Starting overlay mainloop on main thread")
++        self.is_running = True
++        
++        # CURSOR-PATCH: Create overlay window on main thread
++        cv2.namedWindow(self.window_name, cv2.WINDOW_NORMAL)
++        cv2.resizeWindow(self.window_name, self.width, self.height)
++        
++        last_heartbeat = time.time()
++        frame_drops = 0
++        
++        try:
++            while self.is_running and not stop_event.is_set():
++                try:
++                    # CURSOR-PATCH: Get frame from queue (non-blocking with short timeout)
++                    frame = None
++                    try:
++                        frame = frame_queue.get_nowait()
++                    except queue.Empty:
++                        # No frame available, still process UI events
++                        pass
++                    
++                    # CURSOR-PATCH: Get latest gesture from queue (non-blocking)
++                    gesture = None
++                    gesture_data = {}
++                    try:
++                        # Get all available gestures and keep only the latest
++                        while True:
++                            try:
++                                gesture, gesture_data = gesture_queue.get_nowait()
++                            except queue.Empty:
++                                break
++                    except queue.Empty:
++                        pass
++                    
++                    # Update overlay state with latest gesture
++                    if gesture is not None:
++                        with self.lock:
++                            self.current_gesture = gesture
++                            self.gesture_confidence = gesture_data.get('confidence', 0.0)
++                    
++                    # Display frame if available
++                    if frame is not None:
++                        overlay_frame = self._create_overlay(frame)
++                        cv2.imshow(self.window_name, overlay_frame)
++                    else:
++                        # No frame but still process events
++                        pass
++                    
++                    # CURSOR-PATCH: Process GUI events (must be on main thread)
++                    key = cv2.waitKey(1) & 0xFF
++                    if key == ord('q'):
++                        self.logger.info("Overlay: 'q' key pressed, closing")
++                        break
++                    elif key == ord('y') and self.confirmation_active:
++                        self._confirm_action()
++                    elif key == ord('n') and self.confirmation_active:
++                        self._cancel_action()
++                    
++                    # Check confirmation timeout
++                    if self.confirmation_active:
++                        timeout = self.config.get('ui', {}).get('confirmation_timeout', 1.2)
++                        if time.time() - self.confirmation_start_time > timeout:
++                            self._cancel_action()
++                    
++                    # CURSOR-PATCH: Log heartbeat every 10 seconds
++                    current_time = time.time()
++                    if current_time - last_heartbeat >= 10.0:
++                        self.logger.info(f"[OVERLAY] Mainloop alive (running for {current_time - (current_time % 10):.0f}s)")
++                        if frame_drops > 0:
++                            self.logger.debug(f"[OVERLAY] Frame drops: {frame_drops}")
++                            frame_drops = 0
++                        last_heartbeat = current_time
++                    
++                    # Small sleep to prevent busy-waiting (allows other threads)
++                    time.sleep(0.01)
++                    
++                except Exception as e:
++                    self.logger.error(f"Overlay mainloop error: {e}", exc_info=True)
++                    time.sleep(0.01)
++        
++        finally:
++            # CURSOR-PATCH: Cleanup on main thread
++            self.is_running = False
++            try:
++                cv2.destroyWindow(self.window_name)
++            except:
++                pass
++            self.logger.info("Overlay mainloop stopped")
+     
+     def stop(self):
+         """Stop the overlay window."""
+         self.is_running = False
+-        if self.overlay_thread and self.overlay_thread.is_alive():
+-            self.overlay_thread.join(timeout=1.0)
+-        
+-        cv2.destroyWindow(self.window_name)
++        # CURSOR-PATCH: No thread to join - overlay runs on main thread now
+         self.logger.info("Overlay window stopped")
+-    
+-    def _overlay_loop(self):
+-        """Main overlay loop running in separate thread."""
+-        while self.is_running:
+-            try:
+-                # CURSOR-PATCH: Get frame from queue (non-blocking)
+-                frame = self.camera_callback()
+-                if frame is None:
+-                    # No frame available, still process UI events
+-                    key = cv2.waitKey(1) & 0xFF
+-                    if key == ord('q'):
+-                        break
+-                    time.sleep(0.01)
+-                    continue
+-                
+-                # Create overlay
+-                overlay_frame = self._create_overlay(frame)
+-                
+-                # Display frame
+-                cv2.imshow(self.window_name, overlay_frame)
+-                
+-                # Handle key presses (only one waitKey call now)
+-                key = cv2.waitKey(1) & 0xFF
+-                if key == ord('q'):
+-                    break
+-                elif key == ord('y') and self.confirmation_active:
+-                    self._confirm_action()
+-                elif key == ord('n') and self.confirmation_active:
+-                    self._cancel_action()
+-                
+-                # Check confirmation timeout
+-                if self.confirmation_active:
+-                    timeout = self.config.get('ui', {}).get('confirmation_timeout', 1.2)
+-                    if time.time() - self.confirmation_start_time > timeout:
+-                        self._cancel_action()
+-                
+-            except Exception as e:
+-                self.logger.error(f"Overlay loop error: {e}", exc_info=True)
+-                time.sleep(0.01)
+
+diff --git a/detector/ml_wrapper.py b/detector/ml_wrapper.py
+index 0000000..3333333 100644
+--- a/detector/ml_wrapper.py
++++ b/detector/ml_wrapper.py
+@@ -110,7 +110,14 @@ class MLWrapper:
+             else:
+                 # Assume it's just the model
+                 self.model = model_data
+             
+-            self.logger.info(f"ML model loaded from {os.path.abspath(self.model_path)}")
++            # CURSOR-PATCH: Log model loading details
++            model_type = type(self.model).__name__ if self.model else "Unknown"
++            self.logger.info("=" * 50)
++            self.logger.info(f"ML Model Loaded Successfully:")
++            self.logger.info(f"  Path: {os.path.abspath(self.model_path)}")
++            self.logger.info(f"  Type: {model_type}")
++            self.logger.info(f"  Scaler: {'Available' if self.feature_scaler else 'None'}")
++            self.logger.info(f"  Encoder: {'Available' if self.label_encoder else 'None'}")
++            self.logger.info("=" * 50)
+             
+         except Exception as e:
+             self.logger.error(f"Failed to load ML model: {e}", exc_info=True)
+

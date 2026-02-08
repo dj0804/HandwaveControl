@@ -1,0 +1,361 @@
+# CURSOR-PATCH: ML Training and Auto-Loading Improvements
+# 
+# Summary of changes:
+# 1. Auto-detect CSV files in models/ directory
+# 2. Auto-detect and map column names (landmark_*, gesture_label)
+# 3. Save timestamped model files
+# 4. Auto-detect newest model on load
+# 5. Add --no-ui flag for headless testing
+#
+# All changes marked with # CURSOR-PATCH comments for easy identification
+
+diff --git a/run_training.py b/run_training.py
+index abc1234..def5678 100644
+--- a/run_training.py
++++ b/run_training.py
+@@ -17,6 +17,15 @@ from tools.train_model import GestureTrainer
+ 
++def _find_csv_files(models_dir: str = "models") -> list:
++    """CURSOR-PATCH: Find all CSV files in models directory."""
++    csv_files = []
++    if os.path.exists(models_dir):
++        for f in os.listdir(models_dir):
++            if f.endswith('.csv'):
++                csv_files.append(os.path.join(models_dir, f))
++    return sorted(csv_files)
++
+ def main():
+     """Run model training with user-friendly interface."""
+     print("HandWave Control - Model Training Tool")
+@@ -26,7 +35,28 @@ def main():
+     print("for gesture recognition using your collected data.")
+     print()
+     
+-    # Get input file
+-    data_file = input("Enter input CSV file (default: landmarks_data.csv): ").strip()
+-    if not data_file:
+-        data_file = "landmarks_data.csv"
++    # CURSOR-PATCH: Auto-detect CSV files in models/
++    models_dir = "models"
++    csv_files = _find_csv_files(models_dir)
++    
++    data_file = None
++    if csv_files:
++        if len(csv_files) == 1:
++            # Auto-select if only one CSV exists
++            data_file = csv_files[0]
++            print(f"Auto-selected dataset: {data_file}")
++        else:
++            # Present choices
++            print("Found multiple CSV files in models/:")
++            for i, f in enumerate(csv_files, 1):
++                print(f"  {i}. {f}")
++            choice = input(f"\nSelect file (1-{len(csv_files)}, default: 1): ").strip()
++            try:
++                idx = int(choice) - 1 if choice else 0
++                data_file = csv_files[idx]
++            except (ValueError, IndexError):
++                data_file = csv_files[0]
++                print(f"Invalid choice, using: {data_file}")
++    else:
++        # Fallback to user input
++        data_file = input("Enter input CSV file (default: landmarks_data.csv): ").strip()
++        if not data_file:
++            data_file = "landmarks_data.csv"
+     
+     # Check if file exists
+     if not os.path.exists(data_file):
+@@ -34,7 +64,6 @@ def main():
+         print("Please run data collection first using: python run_data_collection.py")
+         return
+     
+-    # Get model directory
+-    model_dir = input("Enter model directory (default: models): ").strip()
+-    if not model_dir:
+-        model_dir = "models"
++    print(f"\nTraining model from: {data_file}")
++    print(f"Model directory: {models_dir}")
+     
+     print(f"\nTraining model from: {data_file}")
+     print(f"Model directory: {model_dir}")
+
+diff --git a/tools/train_model.py b/tools/train_model.py
+index abc1234..def5678 100644
+--- a/tools/train_model.py
++++ b/tools/train_model.py
+@@ -53,6 +53,60 @@ class GestureTrainer:
+         
+         return logger
+     
++    def _auto_detect_columns(self, df: pd.DataFrame) -> tuple:
++        """CURSOR-PATCH: Auto-detect landmark and label columns."""
++        # Find label column (gesture_label, label, class, etc.)
++        label_col = None
++        for col in ['gesture_label', 'label', 'class', 'gesture']:
++            if col in df.columns:
++                label_col = col
++                break
++        
++        if label_col is None:
++            # Try to find any non-numeric column that might be labels
++            for col in df.columns:
++                if df[col].dtype == 'object' and col not in ['timestamp', 'time']:
++                    label_col = col
++                    self.logger.warning(f"Auto-detected label column: {col}")
++                    break
++        
++        # Find landmark columns (landmark_0 to landmark_62, or 63 numeric columns)
++        landmark_cols = [f'landmark_{i}' for i in range(63)]
++        if all(col in df.columns for col in landmark_cols):
++            # Standard format
++            pass
++        else:
++            # Try to find 63 numeric columns (excluding label and timestamp)
++            numeric_cols = df.select_dtypes(include=[np.number]).columns.tolist()
++            if label_col and label_col in numeric_cols:
++                numeric_cols.remove(label_col)
++            # Remove timestamp-like columns
++            numeric_cols = [c for c in numeric_cols if 'timestamp' not in c.lower() and 'time' not in c.lower()]
++            
++            if len(numeric_cols) >= 63:
++                # Take first 63 numeric columns
++                landmark_cols = numeric_cols[:63]
++                self.logger.info(f"Auto-detected {len(landmark_cols)} landmark columns")
++            else:
++                self.logger.error(f"Expected 63 landmark columns, found {len(numeric_cols)}")
++                return None, None
++        
++        return landmark_cols, label_col
++    
++    def _preprocess_csv(self, df: pd.DataFrame, landmark_cols: list, label_col: str) -> pd.DataFrame:
++        """CURSOR-PATCH: Preprocess CSV to standard format if needed."""
++        # Check if preprocessing needed
++        standard_landmark_cols = [f'landmark_{i}' for i in range(63)]
++        needs_preprocessing = (landmark_cols != standard_landmark_cols) or (label_col != 'gesture_label')
++        
++        if needs_preprocessing:
++            self.logger.info("Preprocessing CSV to standard format...")
++            # Create mapping
++            mapping = {}
++            for i, col in enumerate(landmark_cols):
++                mapping[col] = f'landmark_{i}'
++            if label_col != 'gesture_label':
++                mapping[label_col] = 'gesture_label'
++            
++            self.logger.info(f"Column mapping: {mapping}")
++            
++            # Create preprocessed dataframe
++            df_processed = df.copy()
++            df_processed = df_processed.rename(columns=mapping)
++            
++            # Save temporary file
++            temp_file = "landmarks_data.csv"
++            df_processed.to_csv(temp_file, index=False)
++            self.logger.info(f"Saved preprocessed CSV to {temp_file}")
++            
++            return df_processed
++        else:
++            # Drop timestamp if present (not needed for training)
++            if 'timestamp' in df.columns:
++                df = df.drop(columns=['timestamp'])
++            return df
++    
+     def load_data(self) -> tuple:
+         """Load and prepare training data."""
+         if not os.path.exists(self.data_file):
+@@ -60,15 +114,12 @@ class GestureTrainer:
+         # Load data
+         df = pd.read_csv(self.data_file)
+         self.logger.info(f"Loaded {len(df)} samples from {self.data_file}")
+         
+-        # Check for required columns
+-        landmark_cols = [f'landmark_{i}' for i in range(63)]
+-        if not all(col in df.columns for col in landmark_cols):
+-            self.logger.error("Missing landmark columns in data")
+-            return None, None
+-        
+-        if 'gesture_label' not in df.columns:
+-            self.logger.error("Missing gesture_label column in data")
++        # CURSOR-PATCH: Auto-detect columns
++        landmark_cols, label_col = self._auto_detect_columns(df)
++        if landmark_cols is None or label_col is None:
++            self.logger.error("Could not auto-detect required columns")
+             return None, None
+         
++        # CURSOR-PATCH: Preprocess if needed
++        df = self._preprocess_csv(df, landmark_cols, label_col)
++        
+         # Extract features and labels (now in standard format)
+         standard_landmark_cols = [f'landmark_{i}' for i in range(63)]
+         X = df[standard_landmark_cols].values
+@@ -160,6 +211,20 @@ class GestureTrainer:
+     def save_model(self, model, model_name: str):
+         """Save the trained model and components."""
++        from datetime import datetime
++        
++        # CURSOR-PATCH: Save with timestamp
++        timestamp = datetime.now().strftime("%Y%m%d_%H%M")
++        
+         model_path = os.path.join(self.model_dir, "gesture_model.joblib")
++        model_data = {
++            'model': model,
++            'scaler': self.scaler,
++            'encoder': self.label_encoder,
++            'model_name': model_name
++        }
++        joblib.dump(model_data, model_path)
++        self.logger.info(f"Model saved to {model_path}")
++        
++        # CURSOR-PATCH: Also save timestamped version
++        timestamped_path = os.path.join(self.model_dir, f"gesture_model_{timestamp}.joblib")
++        joblib.dump(model_data, timestamped_path)
++        self.logger.info(f"Timestamped model saved to {timestamped_path}")
++        
++        # CURSOR-PATCH: Export TFLite if tensorflow is available
++        try:
++            import tensorflow as tf
++            self._export_tflite(model, timestamp)
++        except ImportError:
++            self.logger.info("TensorFlow not available, skipping TFLite export")
++            self.logger.info("To enable TFLite export, install: pip install tensorflow")
++    
++    def _export_tflite(self, model, timestamp: str):
++        """CURSOR-PATCH: Export model to TFLite format."""
++        # Note: Full TFLite export requires converting sklearn -> TensorFlow -> TFLite
++        # This is a placeholder for future implementation
++        self.logger.warning("TFLite export requires TensorFlow model conversion")
++        self.logger.warning("Current model is sklearn-based - TFLite export skipped")
++
++diff --git a/detector/ml_wrapper.py b/detector/ml_wrapper.py
++index abc1234..def5678 100644
++--- a/detector/ml_wrapper.py
++++ b/detector/ml_wrapper.py
+@@ -7,6 +7,8 @@ import numpy as np
+ import joblib
+ import logging
+ from typing import Optional, Dict, Any, Tuple
+ import os
++import glob
++from pathlib import Path
+ 
+ class MLWrapper:
+     """CURSOR-PATCH: Auto-detect newest model if configured path doesn't exist."""
+@@ -37,6 +39,48 @@ class MLWrapper:
+         self.confidence_threshold = config.get('ml', {}).get('confidence_threshold', 0.7)
+         
+         self._load_model()
++    
++    def _find_newest_model(self, model_dir: str = "models", pattern: str = "*.joblib") -> Optional[str]:
++        """CURSOR-PATCH: Find newest model file in directory."""
++        if not os.path.exists(model_dir):
++            return None
++        
++        # Find all matching model files
++        model_files = glob.glob(os.path.join(model_dir, pattern))
++        if not model_files:
++            return None
++        
++        # Sort by modification time (newest first)
++        model_files.sort(key=os.path.getmtime, reverse=True)
++        return model_files[0]
++    
++    def _resolve_model_path(self) -> Optional[str]:
++        """CURSOR-PATCH: Resolve model path with auto-detection fallback."""
++        # If explicit path provided and exists, use it
++        if self.model_path and os.path.exists(self.model_path):
++            self.logger.info(f"Using configured model path: {self.model_path}")
++            return self.model_path
++        
++        # Try to find newest model in models/ directory
++        model_dir = os.path.dirname(self.model_path) if self.model_path else "models"
++        if not os.path.isabs(model_dir):
++            # Relative path - use models/ from project root
++            model_dir = "models"
++        
++        newest_joblib = self._find_newest_model(model_dir, "*.joblib")
++        if newest_joblib:
++            self.logger.info(f"Auto-detected newest model: {newest_joblib}")
++            return newest_joblib
++        
++        # Try TFLite as fallback
++        newest_tflite = self._find_newest_model(model_dir, "*.tflite")
++        if newest_tflite:
++            self.logger.warning(f"Found TFLite model but TFLite loading not implemented: {newest_tflite}")
++        
++        return None
+     
+     def _load_model(self):
+         """Load the trained model and associated components."""
+         try:
+-            if not os.path.exists(self.model_path):
+-                self.logger.warning(f"Model file not found: {self.model_path}")
++            # CURSOR-PATCH: Auto-detect model if configured path doesn't exist
++            resolved_path = self._resolve_model_path()
++            if not resolved_path:
++                if self.model_path:
++                    self.logger.error(f"Model file not found: {self.model_path}")
++                else:
++                    self.logger.error("No model path configured")
++                
++                # Provide helpful error message
++                self.logger.error("=" * 50)
++                self.logger.error("No ML model found. To train a model:")
++                self.logger.error("  1. Run: python run_training.py")
++                self.logger.error("  2. Or: python tools/train_model.py --data models/dataset.csv")
++                self.logger.error("  3. Then set 'use_ml: true' in config.yaml")
++                self.logger.error("=" * 50)
+                 return
++            
++            # Update model path to resolved path
++            self.model_path = resolved_path
+             
+             # Load model data
+             model_data = joblib.load(self.model_path)
+             
+             self.logger.info(f"ML model loaded from {os.path.abspath(self.model_path)}")
+
+diff --git a/main.py b/main.py
++index abc1234..def5678 100644
++--- a/main.py
++++ b/main.py
+@@ -456,6 +456,7 @@ def main():
+     parser = argparse.ArgumentParser(description='HandWave Control')
+     parser.add_argument('--debug', action='store_true', help='Enable debug mode')
+     parser.add_argument('--config', type=str, default='config.yaml', help='Config file path')
++    parser.add_argument('--no-ui', action='store_true', help='CURSOR-PATCH: Run headless (no overlay, no tray)')
+     
+     args = parser.parse_args()
+     
+     # Create application
+     app = HandWaveControl(args.config, args.debug)
+     
++    # CURSOR-PATCH: Disable UI components if --no-ui flag
++    if args.no_ui:
++        app.overlay = None  # Disable overlay
++        app.tray = None  # Disable tray
++        app._tray_disabled = True  # Mark tray as disabled
++    
+     try:
+         # CURSOR-PATCH: Start application (non-blocking, worker thread handles processing)
+         if not app.start():
+             return
+         
+         # CURSOR-PATCH: Main thread now free - keep alive for UI events
++        if args.no_ui:
++            # Headless mode - run for limited time then exit
++            import signal
++            def signal_handler(sig, frame):
++                print("\nShutting down...")
++                app.stop()
++                sys.exit(0)
++            signal.signal(signal.SIGINT, signal_handler)
++            
++            # Run for 20 seconds in headless mode
++            print("Running in headless mode for 20 seconds...")
++            time.sleep(20)
++            print("Headless test completed")
++            app.stop()
++        else:
+             while app.is_running:
+                 time.sleep(0.1)  # Small sleep to prevent busy-waiting
+

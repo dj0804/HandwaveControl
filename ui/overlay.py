@@ -9,6 +9,7 @@ import numpy as np
 import threading
 import time
 import logging
+import queue
 from typing import Optional, Dict, Any, Callable
 import mediapipe as mp
 
@@ -53,71 +54,119 @@ class OverlayWindow:
     
     def start(self, camera_callback: Callable[[], np.ndarray]):
         """
-        Start the overlay window in a separate thread.
+        CURSOR-PATCH: DEPRECATED - Use run_overlay_mainloop() instead.
+        Kept for backward compatibility but should not be used.
+        """
+        self.logger.warning("OverlayWindow.start() is deprecated. Use run_overlay_mainloop() on main thread instead.")
+        # This method is kept for compatibility but will not start overlay in thread
+        self.camera_callback = camera_callback
+    
+    def run_overlay_mainloop(self, frame_queue: queue.Queue, gesture_queue: queue.Queue, stop_event: threading.Event):
+        """
+        CURSOR-PATCH: Run overlay mainloop on main thread (required for Windows GUI).
+        
+        This function MUST be called from the main thread. It handles all OpenCV GUI operations
+        (cv2.imshow, cv2.waitKey) which must run on the main thread on Windows.
         
         Args:
-            camera_callback: Function that returns the current camera frame
+            frame_queue: Queue containing camera frames (worker thread pushes frames here)
+            gesture_queue: Queue containing gesture results (worker thread pushes gestures here)
+            stop_event: Event to signal shutdown (set this to stop the overlay)
         """
-        if self.is_running:
-            return
-        
-        self.camera_callback = camera_callback
+        self.logger.info("Starting overlay mainloop on main thread")
         self.is_running = True
         
-        # Create overlay window
+        # CURSOR-PATCH: Create overlay window on main thread
         cv2.namedWindow(self.window_name, cv2.WINDOW_NORMAL)
         cv2.resizeWindow(self.window_name, self.width, self.height)
         
-        # Start overlay thread
-        self.overlay_thread = threading.Thread(target=self._overlay_loop, daemon=True)
-        self.overlay_thread.start()
+        last_heartbeat = time.time()
+        frame_drops = 0
         
-        self.logger.info("Overlay window started")
+        try:
+            while self.is_running and not stop_event.is_set():
+                try:
+                    # CURSOR-PATCH: Get frame from queue (non-blocking with short timeout)
+                    frame = None
+                    try:
+                        frame = frame_queue.get_nowait()
+                    except queue.Empty:
+                        # No frame available, still process UI events
+                        pass
+                    
+                    # CURSOR-PATCH: Get latest gesture from queue (non-blocking)
+                    gesture = None
+                    gesture_data = {}
+                    try:
+                        # Get all available gestures and keep only the latest
+                        while True:
+                            try:
+                                gesture, gesture_data = gesture_queue.get_nowait()
+                            except queue.Empty:
+                                break
+                    except queue.Empty:
+                        pass
+                    
+                    # Update overlay state with latest gesture
+                    if gesture is not None:
+                        with self.lock:
+                            self.current_gesture = gesture
+                            self.gesture_confidence = gesture_data.get('confidence', 0.0)
+                    
+                    # Display frame if available
+                    if frame is not None:
+                        overlay_frame = self._create_overlay(frame)
+                        cv2.imshow(self.window_name, overlay_frame)
+                    else:
+                        # No frame but still process events
+                        pass
+                    
+                    # CURSOR-PATCH: Process GUI events (must be on main thread)
+                    key = cv2.waitKey(1) & 0xFF
+                    if key == ord('q'):
+                        self.logger.info("Overlay: 'q' key pressed, closing")
+                        break
+                    elif key == ord('y') and self.confirmation_active:
+                        self._confirm_action()
+                    elif key == ord('n') and self.confirmation_active:
+                        self._cancel_action()
+                    
+                    # Check confirmation timeout
+                    if self.confirmation_active:
+                        timeout = self.config.get('ui', {}).get('confirmation_timeout', 1.2)
+                        if time.time() - self.confirmation_start_time > timeout:
+                            self._cancel_action()
+                    
+                    # CURSOR-PATCH: Log heartbeat every 10 seconds
+                    current_time = time.time()
+                    if current_time - last_heartbeat >= 10.0:
+                        self.logger.info(f"[OVERLAY] Mainloop alive (running for {current_time - (current_time % 10):.0f}s)")
+                        if frame_drops > 0:
+                            self.logger.debug(f"[OVERLAY] Frame drops: {frame_drops}")
+                            frame_drops = 0
+                        last_heartbeat = current_time
+                    
+                    # Small sleep to prevent busy-waiting (allows other threads)
+                    time.sleep(0.01)
+                    
+                except Exception as e:
+                    self.logger.error(f"Overlay mainloop error: {e}", exc_info=True)
+                    time.sleep(0.01)
+        
+        finally:
+            # CURSOR-PATCH: Cleanup on main thread
+            self.is_running = False
+            try:
+                cv2.destroyWindow(self.window_name)
+            except:
+                pass
+            self.logger.info("Overlay mainloop stopped")
     
     def stop(self):
         """Stop the overlay window."""
         self.is_running = False
-        
-        if self.overlay_thread and self.overlay_thread.is_alive():
-            self.overlay_thread.join(timeout=1.0)
-        
-        cv2.destroyWindow(self.window_name)
+        # CURSOR-PATCH: No thread to join - overlay runs on main thread now
         self.logger.info("Overlay window stopped")
-    
-    def _overlay_loop(self):
-        """Main overlay loop running in separate thread."""
-        while self.is_running:
-            try:
-                # Get camera frame
-                frame = self.camera_callback()
-                if frame is None:
-                    time.sleep(0.01)
-                    continue
-                
-                # Create overlay
-                overlay_frame = self._create_overlay(frame)
-                
-                # Display frame
-                cv2.imshow(self.window_name, overlay_frame)
-                
-                # Handle key presses
-                key = cv2.waitKey(1) & 0xFF
-                if key == ord('q'):
-                    break
-                elif key == ord('y') and self.confirmation_active:
-                    self._confirm_action()
-                elif key == ord('n') and self.confirmation_active:
-                    self._cancel_action()
-                
-                # Check confirmation timeout
-                if self.confirmation_active:
-                    timeout = self.config.get('ui', {}).get('confirmation_timeout', 1.2)
-                    if time.time() - self.confirmation_start_time > timeout:
-                        self._cancel_action()
-                
-            except Exception as e:
-                self.logger.error(f"Overlay loop error: {e}")
-                time.sleep(0.01)
     
     def _create_overlay(self, frame: np.ndarray) -> np.ndarray:
         """Create overlay with gesture information and status."""

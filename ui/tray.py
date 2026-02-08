@@ -96,11 +96,15 @@ class SystemTray:
         self.logger.info("System tray stopped")
 
     def _run_tray(self):
-        """Run the system tray (blocking call for pystray)."""
+        """CURSOR-PATCH: Run the system tray (blocking call for pystray) in daemon thread."""
         try:
+            # CURSOR-PATCH: icon.run() is blocking but runs in daemon thread, so it won't block main thread
+            # On Windows, pystray uses Windows message loop which should be non-blocking for other threads
+            self.logger.debug("Tray thread: Starting icon.run()")
             self.icon.run()
+            self.logger.debug("Tray thread: icon.run() exited")
         except Exception as e:
-            self.logger.error(f"System tray error: {e}")
+            self.logger.error(f"System tray error: {e}", exc_info=True)
 
     # ===== Menu callbacks (pystray passes icon, item) =====
     def _toggle_detection(self, icon, item):

@@ -1,0 +1,24 @@
+# UI Run Log
+# 
+# This log should be captured by manually running:
+#   python -u main.py 2>&1 | Tee-Object -FilePath ui_run_log.txt
+#
+# Then interact with the overlay window for 30 seconds:
+# - Open the window
+# - Move/resize the window
+# - Press 'q' to close
+#
+# Expected behavior:
+# - Window should remain responsive
+# - No freezing or "Not Responding" errors
+# - Gesture detection should work smoothly
+# - Heartbeat logs should appear every 10 seconds from overlay mainloop
+#
+# Manual test required - cannot be automated in headless mode.
+
+Expected log entries:
+- "Starting overlay mainloop on main thread"
+- "[OVERLAY] Mainloop alive (running for Xs)" every 10 seconds
+- "Overlay: 'q' key pressed, closing" when window is closed
+- No thread deadlocks or UI freezing
+
